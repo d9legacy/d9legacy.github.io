@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omega Psi Phi | Pi Beta Chapter | D9Legacy</title>
+<style>
+:root{
+  --night:#0b0614; --night2:#180c26;
+  --green:#d9c3f7; --green-bright:#f1e4ff;
+  --pink:#8a4fd6; --pink-soft:#c9a2f5;
+  --gold:#e2b84a; --gold-deep:#b8902f;
+  --ivory:#fbf7ff; --muted:#bba9cf;
+  --card:rgba(251,247,255,.045); --line:rgba(226,184,74,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--ivory);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;letter-spacing:.02em}
+::selection{background:var(--pink);color:var(--night)}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;transition:background .4s,box-shadow .4s,padding .4s}
+nav.scrolled{background:rgba(11,6,20,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:10px 5vw}
+.nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ivory)}
+.nav-brand img{width:38px;height:38px;filter:drop-shadow(0 0 8px rgba(226,184,74,.5))}
+.nav-brand span{font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;letter-spacing:.14em}
+.nav-links{display:flex;gap:34px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;position:relative;transition:color .3s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .35s}
+.nav-links a:hover{color:var(--ivory)}
+.nav-links a:hover::after{width:100%}
+@media(max-width:760px){.nav-links{display:none}}
+@media(max-width:760px){.scroll-hint{display:none}}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 6vw 80px;background:radial-gradient(1200px 700px at 70% -10%,rgba(217,195,247,.16),transparent 60%),radial-gradient(900px 600px at 15% 100%,rgba(138,79,214,.10),transparent 60%),linear-gradient(180deg,#07030d 0%,var(--night) 55%,#12091f 100%)}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-inner{position:relative;z-index:2;max-width:1000px}
+.crest-wrap{position:relative;width:min(240px,52vw);margin:0 auto 34px}
+.crest-ring{position:absolute;inset:-26px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(226,184,74,.9) 82%,transparent 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.crest-glow{position:absolute;inset:-45%;border-radius:50%;background:radial-gradient(circle,rgba(138,79,214,.28),rgba(217,195,247,.12) 45%,transparent 70%);animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.12);opacity:1}}
+.crest-wrap img{position:relative;width:100%;display:block;filter:drop-shadow(0 14px 40px rgba(0,0,0,.6));animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero-eyebrow{font-size:.78rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:500}
+.hero h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.6rem,8vw,5.4rem);line-height:1.02;background:linear-gradient(100deg,var(--pink-soft) 0%,var(--ivory) 40%,var(--green-bright) 75%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+.hero .inc{font-family:'Great Vibes',cursive;font-size:clamp(1.7rem,4.5vw,2.7rem);color:var(--pink);margin-bottom:22px}
+.hero .motto{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:clamp(1rem,2.4vw,1.3rem);color:var(--ivory);letter-spacing:.08em}
+.hero .wjc{font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:10px}
+.hero .est{display:inline-block;margin-top:26px;padding:9px 26px;border:1px solid var(--line);border-radius:999px;font-size:.75rem;letter-spacing:.4em;color:var(--muted);text-transform:uppercase}
+.hero-ctas{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.btn{text-decoration:none;font-weight:500;font-size:.82rem;letter-spacing:.24em;text-transform:uppercase;padding:16px 34px;border-radius:999px;transition:transform .3s,box-shadow .3s,background .3s}
+.btn-primary{color:var(--night);background:linear-gradient(100deg,var(--pink) 0%,var(--gold) 100%);box-shadow:0 8px 30px rgba(138,79,214,.28)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(138,79,214,.42)}
+.btn-ghost{color:var(--ivory);border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(251,247,255,.06);transform:translateY(-3px)}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;z-index:2}
+.scroll-hint::after{content:"";display:block;width:1px;height:44px;margin:12px auto 0;background:linear-gradient(180deg,var(--gold),transparent);animation:drip 2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(217,195,247,.08),rgba(138,79,214,.08));overflow:hidden;white-space:nowrap;padding:16px 0}
+.marquee-track{display:inline-block;animation:marq 26s linear infinite}
+.marquee span{font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:var(--gold);margin:0 28px;letter-spacing:.12em}
+.marquee b{color:var(--pink);font-weight:500;margin:0 0 0 56px;font-family:'Jost';font-style:normal;font-size:.75rem;letter-spacing:.3em}
+@keyframes marq{to{transform:translateX(-50%)}}
+section{padding:110px 6vw;position:relative}
+.section-head{text-align:center;max-width:760px;margin:0 auto 64px}
+.kicker{font-size:.72rem;letter-spacing:.5em;text-transform:uppercase;color:var(--green-bright);font-weight:500;margin-bottom:16px}
+.section-head h2{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(1.9rem,5vw,3rem);line-height:1.12}
+.section-head h2 em{font-style:italic;color:var(--pink)}
+.divider{width:72px;height:2px;margin:24px auto 0;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:2px}
+.section-head p{color:var(--muted);margin-top:22px;font-size:1.02rem;line-height:1.75}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+.legacy{background:linear-gradient(180deg,var(--night) 0%,var(--night2) 100%)}
+.legacy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1140px;margin:0 auto}
+@media(max-width:900px){.legacy-grid{grid-template-columns:1fr}}
+.lcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:38px 32px;transition:transform .4s,border-color .4s,box-shadow .4s;position:relative;overflow:hidden}
+.lcard::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--pink),var(--gold),var(--green));opacity:.7}
+.lcard:hover{transform:translateY(-8px);border-color:rgba(226,184,74,.55);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.lcard .yr{font-family:'Playfair Display',serif;font-weight:900;font-size:2.4rem;color:var(--gold);line-height:1}
+.lcard h3{font-family:'Playfair Display',serif;font-size:1.25rem;margin:14px 0 12px;color:var(--ivory)}
+.lcard p{color:var(--muted);line-height:1.75;font-size:.95rem}
+.founders-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1140px;margin:0 auto}
+@media(max-width:900px){.founders-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.founders-grid{grid-template-columns:1fr}}
+.fcard{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid rgba(251,247,255,.09);border-radius:18px;padding:22px 24px;transition:transform .35s,border-color .35s,background .35s}
+.fcard:hover{transform:translateY(-5px);border-color:var(--pink);background:rgba(138,79,214,.06)}
+.fcard .num{font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;color:var(--pink);min-width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%}
+.fcard .who{font-weight:500;font-size:1.02rem;letter-spacing:.04em}
+.fcard .role{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green-bright);margin-top:3px}
+.symbols{background:linear-gradient(180deg,var(--night2),var(--night))}
+.sym-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1140px;margin:0 auto}
+@media(max-width:900px){.sym-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.sym-grid{grid-template-columns:1fr}}
+.sym{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:36px 22px;transition:transform .4s,box-shadow .4s}
+.sym:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 22px 50px rgba(0,0,0,.4)}
+.sym .glyph{font-size:2.6rem;line-height:1;margin-bottom:18px;display:block}
+.sym .swatch{width:64px;height:64px;border-radius:50%;margin:0 auto 18px;border:2px solid rgba(251,247,255,.25);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.sw-pink{background:linear-gradient(135deg,#c9a2f5,#6a30b0)}
+.sw-green{background:linear-gradient(135deg,#f0cf6e,#c9a02f)}
+.sym h3{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:8px}
+.sym p{color:var(--muted);font-size:.88rem;line-height:1.65}
+.icons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1140px;margin:0 auto}
+@media(max-width:900px){.icons-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.icons-grid{grid-template-columns:1fr}}
+.icard{position:relative;background:var(--card);border:1px solid rgba(251,247,255,.09);border-radius:20px;padding:34px 28px;overflow:hidden;transition:transform .4s,border-color .4s}
+.icard::after{content:"";position:absolute;bottom:-40px;right:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(138,79,214,.16),transparent 70%)}
+.icard:hover{transform:translateY(-6px);border-color:var(--gold)}
+.icard .name{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--ivory)}
+.icard .tag{display:inline-block;margin-top:12px;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--green-bright);border:1px solid rgba(241,228,255,.35);border-radius:999px;padding:6px 14px}
+.icard p{color:var(--muted);font-size:.9rem;line-height:1.7;margin-top:14px}
+.stats{background:radial-gradient(800px 400px at 50% 0%,rgba(138,79,214,.10),transparent 60%),linear-gradient(180deg,var(--night),var(--night2));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1000px;margin:0 auto;text-align:center}
+@media(max-width:760px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:36px}}
+.stat .n{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.4rem,6vw,3.6rem);background:linear-gradient(100deg,var(--pink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{margin-top:10px;font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.chapter-card{max-width:900px;margin:0 auto;text-align:center;background:linear-gradient(160deg,rgba(138,79,214,.09),rgba(217,195,247,.07));border:1px solid var(--line);border-radius:28px;padding:64px 7vw;position:relative;overflow:hidden}
+.chapter-card::before{content:"";position:absolute;top:-70px;left:50%;transform:translateX(-50%);width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(226,184,74,.16),transparent 70%)}
+.chapter-card img{width:110px;margin-bottom:22px;filter:drop-shadow(0 8px 26px rgba(0,0,0,.55))}
+.chapter-card h3{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,4.5vw,2.5rem);font-weight:700}
+.chapter-card .sub{font-family:'Great Vibes',cursive;font-size:1.6rem;color:var(--pink);margin:6px 0 20px}
+.chapter-card p{color:var(--muted);line-height:1.8;max-width:560px;margin:0 auto}
+.chapter-people{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.person{border:1px solid var(--line);border-radius:16px;padding:18px 26px;background:rgba(11,6,20,.5);min-width:180px}
+.person .pname{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--ivory)}
+.person .prole{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.join{text-align:center;background:linear-gradient(180deg,var(--night2),#07030d)}
+.join .big{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.2rem,6.5vw,4rem);line-height:1.08;max-width:900px;margin:0 auto 20px}
+.join .big em{font-style:italic;background:linear-gradient(100deg,var(--pink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.join p{color:var(--muted);max-width:560px;margin:0 auto 40px;line-height:1.8}
+footer{border-top:1px solid var(--line);padding:56px 6vw 44px;text-align:center;background:#07030d}
+footer img{width:52px;opacity:.9;margin-bottom:16px}
+footer .f-title{font-family:'Playfair Display',serif;letter-spacing:.16em;font-size:.95rem}
+footer .f-line{color:var(--muted);font-size:.82rem;margin-top:10px;letter-spacing:.08em}
+footer .f-wjc{color:var(--gold);font-size:.76rem;letter-spacing:.3em;text-transform:uppercase;margin-top:14px}
+footer a{color:var(--green-bright);text-decoration:none}
+footer a:hover{color:var(--pink)}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a class="nav-brand" href="#top"><img src="crest.png" alt="Omega Psi Phi crest"><span>&Omega;&thinsp;&Psi;&thinsp;&Phi;</span></a>
+  <div class="nav-links">
+    <a href="#legacy">Legacy</a>
+    <a href="#founders">Founders</a>
+    <a href="#symbols">Symbols</a>
+    <a href="#icons">Icons</a>
+    <a href="#chapter">Pi Beta</a>
+    <a href="#join">Join</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="sky"></canvas>
+  <div class="hero-inner">
+    <div class="crest-wrap reveal in">
+      <div class="crest-glow"></div>
+      <div class="crest-ring"></div>
+      <img src="crest.png" alt="The official crest of Omega Psi Phi">
+    </div>
+    <div class="hero-eyebrow reveal in">Manhood &middot; Scholarship &middot; Perseverance &middot; Uplift</div>
+    <h1 class="reveal in">Omega Psi Phi</h1>
+    <div class="inc reveal in">Fraternity, Incorporated&reg;</div>
+    <div class="motto reveal in">&ldquo;Friendship Is Essential to the Soul&rdquo;</div>
+    <div class="wjc reveal in">With Jesus Christ</div>
+    <div class="est reveal in">Est. 1911 &middot; Howard University</div>
+    <div class="hero-ctas reveal in">
+      <a class="btn btn-primary" href="#legacy">Experience the Legacy</a>
+      <a class="btn btn-ghost" href="/omega-psi-phi/join.html">Join Pi Beta</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</header>
+
+<div class="marquee">
+  <div class="marquee-track" id="marq">
+    <span>Royal Purple</span><b>&bull;</b><span>Old Gold</span><b>&bull;</b><span>Que Dog</span><b>&bull;</b><span>1911</span><b>&bull;</b><span>Friendship</span><b>&bull;</b><span>Manhood</span><b>&bull;</b><span>Scholarship</span><b>&bull;</b><span>Perseverance</span><b>&bull;</b><span>Uplift</span><b>&bull;</b>
+  </div>
+</div>
+
+<section class="legacy" id="legacy">
+  <div class="section-head reveal">
+    <div class="kicker">The Legacy</div>
+    <h2>Where it all <em>began</em></h2>
+    <div class="divider"></div>
+    <p>On the evening of November 17, 1911, in the Science Building at Howard University, a small group built the first international fraternity founded on a historically Black campus.</p>
+  </div>
+  <div class="legacy-grid">
+    <div class="lcard reveal">
+      <div class="yr">1911</div>
+      <h3>Born at Howard</h3>
+      <p>On November 17, 1911, Edgar Amos Love, Oscar James Cooper and Frank Coleman, with faculty adviser Ernest Everett Just, founded Omega Psi Phi at Howard University.</p>
+    </div>
+    <div class="lcard reveal d1">
+      <div class="yr">1911</div>
+      <h3>Four Cardinal Principles</h3>
+      <p>From the Greek phrase for &ldquo;friendship is essential to the soul&rdquo; came the name, the motto, and the principles of Manhood, Scholarship, Perseverance and Uplift.</p>
+    </div>
+    <div class="lcard reveal d2">
+      <div class="yr">Today</div>
+      <h3>Still Standing</h3>
+      <p>Brothers across the world keep serving, learning and lifting up their communities, and the Que Dog still barks.</p>
+    </div>
+  </div>
+</section>
+
+<section id="founders">
+  <div class="section-head reveal">
+    <div class="kicker">The Founders</div>
+    <h2>Four men, one <em>idea</em></h2>
+    <div class="divider"></div>
+    <p>Three Howard University undergraduates and their faculty adviser gave birth to Omega on one Friday night in 1911.</p>
+  </div>
+  <div class="founders-grid">
+    <div class="fcard reveal"><div class="num">1</div><div><div class="who">Edgar Amos Love</div><div class="role">Founder &amp; First Grand Basileus</div></div></div>
+    <div class="fcard reveal"><div class="num">2</div><div><div class="who">Oscar James Cooper</div><div class="role">Founder &amp; Second Grand Basileus</div></div></div>
+    <div class="fcard reveal"><div class="num">3</div><div><div class="who">Frank Coleman</div><div class="role">Founder &amp; First Grand Keeper of Seals</div></div></div>
+    <div class="fcard reveal"><div class="num">4</div><div><div class="who">Ernest Everett Just</div><div class="role">Founder &amp; Faculty Adviser</div></div></div>
+  </div>
+</section>
+
+<section class="symbols" id="symbols">
+  <div class="section-head reveal">
+    <div class="kicker">Purple &amp; Gold</div>
+    <h2>The <em>Symbols</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="sym-grid">
+    <div class="sym reveal"><div class="swatch sw-pink"></div><h3>Royal Purple</h3><p>Dignity, loyalty and the deep strength of a brotherhood that keeps its word.</p></div>
+    <div class="sym reveal d1"><div class="swatch sw-green"></div><h3>Old Gold</h3><p>Excellence and achievement, worn proudly beside the purple.</p></div>
+    <div class="sym reveal d2"><span class="glyph">&#128021;</span><h3>The Que Dog</h3><p>A loud, proud nickname that every brother answers to with a bark.</p></div>
+    <div class="sym reveal d3"><span class="glyph">&Omega;&Psi;&Phi;</span><h3>Friendship Is Essential</h3><p>The Greek letters come from the motto itself: friendship is essential to the soul.</p></div>
+  </div>
+</section>
+
+<section id="icons">
+  <div class="section-head reveal">
+    <div class="kicker">Legendary Brothers</div>
+    <h2>Names that <em>changed the world</em></h2>
+    <div class="divider"></div>
+    <p>Poets, athletes, preachers and trailblazers, a few of the men who wore the purple and gold.</p>
+  </div>
+  <div class="icons-grid">
+    <div class="icard reveal"><div class="name">Langston Hughes</div><span class="tag">Poet</span><p>The voice of the Harlem Renaissance, still read in every classroom.</p></div>
+    <div class="icard reveal d1"><div class="name">Jesse Jackson</div><span class="tag">Civil Rights Leader</span><p>A preacher and organizer who marched and ran for president.</p></div>
+    <div class="icard reveal d2"><div class="name">Shaquille O&rsquo;Neal</div><span class="tag">NBA Legend</span><p>Four-time champion and one of the biggest personalities in sports.</p></div>
+    <div class="icard reveal"><div class="name">Michael Jordan</div><span class="tag">Basketball Icon &middot; Honorary</span><p>Six rings and a name everyone knows.</p></div>
+    <div class="icard reveal d1"><div class="name">Steve Harvey</div><span class="tag">TV Host</span><p>Comedian, author and host who made millions laugh.</p></div>
+    <div class="icard reveal d2"><div class="name">Count Basie</div><span class="tag">Bandleader</span><p>Jazz royalty who kept the whole band swinging.</p></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat reveal"><div class="n"><span class="count" data-count="115">0</span></div><div class="l">Years of Service</div></div>
+    <div class="stat reveal d1"><div class="n"><span class="count" data-count="4">0</span></div><div class="l">Founders</div></div>
+    <div class="stat reveal d2"><div class="n"><span class="count" data-count="4">0</span></div><div class="l">Cardinal Principles</div></div>
+    <div class="stat reveal d3"><div class="n"><span class="count" data-count="1">0</span>st</div><div class="l">Founded at an HBCU</div></div>
+  </div>
+</section>
+
+<section id="chapter">
+  <div class="section-head reveal">
+    <div class="kicker">D9Legacy</div>
+    <h2>Our <em>chapter</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="chapter-card reveal">
+    <img src="crest.png" alt="Omega Psi Phi crest">
+    <h3>Pi Beta Chapter</h3>
+    <div class="sub">the kids' chapter of D9Legacy</div>
+    <p>Founded in 2026, Pi Beta carries the purple and gold into the next generation: manhood, scholarship, perseverance and uplift, led by kids who love the legacy.</p>
+    <div class="chapter-people">
+      <div class="person"><div class="pname">Owner Seat Open</div><div class="prole">Talk to Josh</div></div>
+      <div class="person"><div class="pname">Members Wanted</div><div class="prole">That could be you</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <h2 class="big reveal">Friendship is calling.<br><em>Will you answer?</em></h2>
+  <p class="reveal d1">Take the quiz, fill out the interest sheet, and see if Pi Beta is where your story starts. Pick Omega, stay on Omega: the whole journey happens on our site.</p>
+  <div class="hero-ctas reveal d2">
+    <a class="btn btn-primary" href="interest.html">Start the Interest Sheet</a>
+    <a class="btn btn-ghost" href="/omega-psi-phi/interest.html">Original Interest Sheet</a>
+    <a class="btn btn-ghost" href="/omega-psi-phi/">Visit the Full Chapter Site</a>
+  </div>
+</section>
+
+<footer>
+  <img src="crest.png" alt="Omega Psi Phi crest">
+  <div class="f-title">OMEGA PSI PHI &middot; PI BETA CHAPTER</div>
+  <div class="f-line">Founded 1911 &middot; Howard University &middot; Est. by Josh in 2026 on <a href="/">D9Legacy</a></div>
+  <div class="f-wjc">With Jesus Christ</div>
+</footer>
+
+<script>
+/* drifting pink/green sparkle sky */
+(function(){
+  var cv=document.getElementById('sky'),cx=cv.getContext('2d'),W,H,P=[];
+  function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;}
+  size();addEventListener('resize',size);
+  var cols=['rgba(138,79,214,','rgba(241,228,255,','rgba(226,184,74,'];
+  for(var i=0;i<90;i++){P.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,s:Math.random()*.00022+.00008,o:Math.random()*.55+.2,c:cols[i%3],ph:Math.random()*6.28});}
+  (function tick(t){
+    cx.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){var p=P[i];
+      p.y-=p.s;if(p.y<-.02)p.y=1.02;
+      var tw=p.o*(0.6+0.4*Math.sin(t*.001+p.ph));
+      cx.beginPath();cx.arc(p.x*W,p.y*H,p.r,0,6.28);
+      cx.fillStyle=p.c+tw+')';cx.fill();}
+    requestAnimationFrame(tick);
+  })(0);
+})();
+
+/* seamless marquee */
+(function(){var m=document.getElementById('marq');m.innerHTML+=m.innerHTML;})();
+
+/* nav state */
+(function(){var n=document.getElementById('nav');
+  addEventListener('scroll',function(){n.classList.toggle('scrolled',scrollY>40);},{passive:true});})();
+
+/* scroll reveal + counters */
+(function(){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.16});
+  document.querySelectorAll('.reveal:not(.in)').forEach(function(el){io.observe(el);});
+  var cio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;cio.unobserve(e.target);
+      var el=e.target,end=+el.dataset.count,t0=null;
+      function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1600,1),v=Math.round(end*(1-Math.pow(1-p,3)));
+        el.textContent=v.toLocaleString();if(p<1)requestAnimationFrame(step);}
+      requestAnimationFrame(step);
+    });
+  },{threshold:.6});
+  document.querySelectorAll('.count').forEach(function(el){cio.observe(el);});
+})();
+</script>
+</body>
+</html>
