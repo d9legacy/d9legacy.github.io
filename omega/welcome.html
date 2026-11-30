@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome | Omega Psi Phi — D9Legacy</title>
+<link rel="icon" type="image/png" href="crest.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0b0614; --night2:#180c26;
+  --green:#d9c3f7; --green-bright:#f1e4ff;
+  --pink:#8a4fd6; --pink-soft:#c9a2f5;
+  --gold:#e2b84a; --gold-deep:#b8902f;
+  --ivory:#fbf7ff; --muted:#bba9cf;
+  --card:rgba(251,247,255,.045); --line:rgba(226,184,74,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--night);color:var(--ivory);font-family:'Jost',sans-serif;font-weight:300;min-height:100vh;display:flex;flex-direction:column;letter-spacing:.02em}
+.bg{position:fixed;inset:0;z-index:-2;background:url("members.jpg") center 30%/cover no-repeat}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.45) 45%,var(--night) 100%)}
+header{display:flex;align-items:center;gap:12px;padding:18px 5vw}
+header img{width:44px;height:44px;filter:drop-shadow(0 0 10px rgba(220,192,122,.55))}
+header span{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;letter-spacing:.14em;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vh 6vw}
+.eyebrow{font-size:.78rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:18px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.2rem,7vw,4.6rem);line-height:1.05;margin-bottom:10px;text-shadow:0 4px 24px rgba(0,0,0,.75)}
+.hi{font-family:'Great Vibes',cursive;font-size:clamp(1.9rem,5vw,3rem);color:var(--pink);margin-bottom:14px;text-shadow:0 3px 16px rgba(0,0,0,.8)}
+.motto{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:clamp(1rem,2.4vw,1.25rem);color:var(--ivory);letter-spacing:.08em;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.wjc{font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:12px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.role{display:inline-block;margin-top:22px;padding:8px 24px;border:1px solid var(--line);border-radius:999px;font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--ivory);background:rgba(0,0,0,.35)}
+.ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.btn{text-decoration:none;font-weight:500;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;padding:15px 32px;border-radius:999px;transition:transform .3s,box-shadow .3s,background .3s}
+.btn-primary{color:var(--night);background:linear-gradient(100deg,var(--pink) 0%,var(--gold) 100%);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.btn-primary:hover{transform:translateY(-3px)}
+.btn-ghost{color:var(--ivory);border:1px solid var(--line);background:rgba(0,0,0,.3)}
+.btn-ghost:hover{background:rgba(0,0,0,.5);transform:translateY(-3px)}
+footer{padding:20px 5vw;text-align:center;font-size:.72rem;letter-spacing:.14em;color:var(--muted);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+footer a{color:var(--muted)}
+.credit{margin-top:6px;font-size:.62rem;opacity:.75;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<header><img src="crest.png" alt="Omega Psi Phi crest"><span>ΩΨΦ</span></header>
+<main>
+  <div class="hi" id="hi">Welcome!</div>
+  <div class="eyebrow">Manhood · Scholarship · Perseverance · Uplift</div>
+  <h1>Omega Psi Phi</h1>
+  <div class="motto">&ldquo;Friendship Is Essential to the Soul&rdquo;</div>
+  <div class="wjc">With Jesus Christ</div>
+  <div class="role" id="role" style="display:none"></div>
+  <div class="ctas">
+    <a class="btn btn-primary" href="/?chapter=%CE%A9%CE%A8%CE%A6#/inbox">Open your inbox</a>
+    <a class="btn btn-ghost" href="index.html">Back to chapter page</a>
+  </div>
+</main>
+<footer>
+  <div>With Jesus Christ &middot; D9Legacy &middot; Omega Psi Phi</div>
+  <div class="credit">Background photo: real Omega Psi Phi members &middot; <a href="https://commons.wikimedia.org/wiki/File:Omega_Psi_Phi_chapter_members_marching_in_Ypsilanti_Independence_Day_Parade.JPG" target="_blank" rel="noopener">Photo: Dwight Burdette, CC BY 3.0</a> &middot; via Wikimedia Commons</div>
+</footer>
+<script>
+try{
+  var n=null,role=null;
+  var o=sessionStorage.getItem('d9legacy:group-owner-session');
+  if(o){var d=JSON.parse(o);n=d.name;role='Owner';}
+  if(!n){var m=localStorage.getItem('d9legacy:d9kids-session.v1');
+    if(m){var d2=JSON.parse(m);n=d2.name;role=d2.role==='owner'?'Owner':'Member';}}
+  var clean=function(s){return String(s||'').replace(/[<>&]/g,'').slice(0,70);};
+  if(n){document.getElementById('hi').textContent='Welcome, '+clean(n)+'!';
+    var r=document.getElementById('role');r.textContent='Signed in as '+role;r.style.display='inline-block';}
+}catch(e){}
+</script>
+</body>
+</html>

@@ -55,9 +55,7 @@ const go=()=>{
     let u=JSON.parse(localStorage.getItem('d9legacy:d9kids-unlocked.v1')||'[]');if(!Array.isArray(u))u=[];if(!u.includes(greek))u.push(greek);localStorage.setItem('d9legacy:d9kids-unlocked.v1',JSON.stringify(u));}
   }catch(_){st.textContent='This browser could not save your login. Allow site storage and try again.';return;}
   l.close();
-  const w=document.createElement('div');w.id='sp-welcome';
-  w.innerHTML='Welcome, '+n.replace(/[<>&]/g,'')+' ('+role+') · <a href="/?chapter='+encodeURIComponent(greek)+'#/inbox">Open your inbox</a>';
-  document.body.append(w);setTimeout(()=>w.remove(),9000);
+  location.href='welcome.html';
  };
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
