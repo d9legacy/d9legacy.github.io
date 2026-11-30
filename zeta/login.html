@@ -73,12 +73,12 @@ main.login{padding-top:4vh}
     <h2 id="lh">Member login</h2>
     <p class="sub" id="lp">Open your chapter member inbox on this device.</p>
     <form id="lf">
-      <label>Your name<input id="ln" maxlength="70" required autocomplete="off"></label>
-      <label id="ll">D9Legacy member code<input id="lc" type="password" required autocomplete="off"></label>
+      <label>Username<input id="ln" maxlength="70" required autocomplete="off"></label>
+      <label>Password<input id="lc" type="password" required autocomplete="off"></label>
       <div id="ls"></div>
       <button class="go" type="submit">Log in</button>
     </form>
-    <p class="tiny">Pretend login, not real security. Use only your D9Legacy code.</p>
+    <p class="tiny">Pretend login, not real security. Use only your D9Legacy password.</p>
   </div>
   <div class="backrow"><a class="btn btn-ghost" href="index.html">Back to chapter page</a></div>
 </main>
@@ -95,7 +95,6 @@ function setRole(r){
   tabs.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.r === r)); });
   document.getElementById('lh').textContent = r === 'owner' ? 'Owner login' : 'Member login';
   document.getElementById('lp').textContent = r === 'owner' ? 'Review this chapter letters on this device.' : 'Open your chapter member inbox on this device.';
-  document.getElementById('ll').firstChild.textContent = r === 'owner' ? 'D9Legacy owner code' : 'D9Legacy member code';
   document.getElementById('lc').value = '';
   document.getElementById('ls').textContent = '';
 }
@@ -106,7 +105,7 @@ document.getElementById('lf').onsubmit = function(e){
   var c = document.getElementById('lc').value.trim();
   var st = document.getElementById('ls');
   var ok = role === 'owner' ? (c === OWNER_CODE || EXTRA_OWNER.indexOf(c) !== -1) : c === MEMBER_CODE;
-  if(!ok){ st.textContent = 'That is not the D9Legacy ' + role + ' code for this chapter. Ask Josh for the right code.'; return; }
+  if(!ok){ st.textContent = 'Wrong username or password for this chapter. Ask Josh for the right one.'; return; }
   try{
     if(role === 'owner'){
       sessionStorage.setItem('d9legacy:group-owner-session', JSON.stringify({org:GREEK, name:n}));
