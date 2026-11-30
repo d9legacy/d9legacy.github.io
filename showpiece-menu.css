@@ -2,20 +2,14 @@
 body.sp-has-menu nav#nav{padding-right:150px}
 #sp-btn{position:fixed;right:18px;top:14px;z-index:1000;display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:46px;border:1px solid var(--sp-ac);border-radius:3px;background:var(--sp-bg);color:#fff;font:700 12px Arial,sans-serif;letter-spacing:.15em;cursor:pointer;box-shadow:0 4px 18px #0005}
 #sp-btn .b{display:grid;gap:5px;width:22px}#sp-btn .b i{display:block;height:2px;background:currentColor}
-#sp-dlg,#sp-login{box-sizing:border-box;border:0;background:var(--sp-bg);color:#fff;font:16px/1.5 Arial,sans-serif;padding:24px 26px;overflow:auto}
 #sp-dlg{position:fixed;inset:0 0 0 auto;margin:0;width:min(420px,92vw);max-width:92vw;height:100dvh;max-height:100dvh;border-left:5px solid var(--sp-ac);box-shadow:-10px 0 60px #0007}
-#sp-dlg::backdrop,#sp-login::backdrop{background:#000a;backdrop-filter:blur(3px)}
 .sp-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.sp-top strong{letter-spacing:.1em;font-size:15px}
 .sp-top button{border:1px solid #fff6;background:transparent;color:#fff;padding:8px 10px;cursor:pointer;font:14px Arial}
 #sp-dlg nav{display:grid}#sp-dlg nav a,#sp-dlg nav button{display:block;text-align:left;width:100%;padding:13px 4px;border:0;border-bottom:1px solid #ffffff26;background:none;color:#fff;text-decoration:none;font:600 15px Arial,sans-serif;letter-spacing:.05em;cursor:pointer}
 #sp-dlg nav a:hover,#sp-dlg nav button:hover{color:var(--sp-ac)}
 #sp-dlg .sp-note{margin:14px 0 2px;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--sp-ac)}
 #sp-dlg .sp-login-btn{color:var(--sp-ac)}
-#sp-login{position:fixed;margin:auto;width:min(420px,92vw);border:1px solid var(--sp-ac);border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent),var(--sp-bg)}
-#sp-login h2{margin:0 0 4px;font-size:22px}#sp-login p{margin:4px 0 12px;color:#ffffffbb;font-size:14px}
 .sp-tabs{display:flex;gap:8px;margin:12px 0}.sp-tabs button{flex:1;padding:10px;border:1px solid var(--sp-ac);background:transparent;color:#fff;cursor:pointer;font:700 13px Arial}.sp-tabs button[aria-pressed=true]{background:var(--sp-ac);color:#000}
-#sp-login label{display:block;font-size:13px;margin-top:10px}#sp-login input{width:100%;box-sizing:border-box;padding:11px;margin-top:4px;border:1px solid #fff5;background:#0006;color:#fff;font:16px Arial;border-radius:3px}
-#sp-login .go{margin-top:14px;width:100%;padding:12px;border:0;background:var(--sp-ac);color:#000;font:700 14px Arial;cursor:pointer;border-radius:3px}
 #sp-status{min-height:20px;font-size:13px;color:#ffd28a;margin-top:8px}
 #sp-welcome{position:fixed;left:50%;transform:translateX(-50%);top:70px;z-index:1001;background:var(--sp-bg);color:#fff;border:1px solid var(--sp-ac);padding:12px 18px;border-radius:4px;font:14px Arial;box-shadow:0 6px 24px #0007}
 #sp-welcome a{color:var(--sp-ac)}

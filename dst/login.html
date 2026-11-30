@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Delta Sigma Theta — D9Legacy</title>
+<link rel="icon" type="image/png" href="crest.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#120608; --night2:#200a0d;
+  --crimson:#b3122f; --crimson-bright:#e0455f;
+  --cream:#f3e9d4; --cream-soft:#faf3e3;
+  --gold:#dcc07a; --gold-deep:#b8963f;
+  --ivory:#f6f0e2; --muted:#c9b6ad;
+  --card:rgba(250,243,227,.045); --line:rgba(220,192,122,.28);
+  --pink:var(--crimson-bright); --pink-soft:var(--cream); --green:var(--crimson); --green-bright:var(--cream);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--night);color:var(--ivory);font-family:'Jost',sans-serif;font-weight:300;min-height:100vh;display:flex;flex-direction:column;letter-spacing:.02em}
+.bg{position:fixed;inset:0;z-index:-2;background:url("members.jpg") center 30%/cover no-repeat}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.45) 45%,var(--night) 100%)}
+header{display:flex;align-items:center;gap:12px;padding:18px 5vw}
+header img{width:44px;height:44px;filter:drop-shadow(0 0 10px rgba(220,192,122,.55))}
+header span{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;letter-spacing:.14em;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vh 6vw}
+.eyebrow{font-size:.78rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:18px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.2rem,7vw,4.6rem);line-height:1.05;margin-bottom:10px;text-shadow:0 4px 24px rgba(0,0,0,.75)}
+.hi{font-family:'Great Vibes',cursive;font-size:clamp(1.9rem,5vw,3rem);color:var(--pink);margin-bottom:14px;text-shadow:0 3px 16px rgba(0,0,0,.8)}
+.motto{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:clamp(1rem,2.4vw,1.25rem);color:var(--ivory);letter-spacing:.08em;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.wjc{font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:12px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.role{display:inline-block;margin-top:22px;padding:8px 24px;border:1px solid var(--line);border-radius:999px;font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--ivory);background:rgba(0,0,0,.35)}
+.ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.btn{text-decoration:none;font-weight:500;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;padding:15px 32px;border-radius:999px;transition:transform .3s,box-shadow .3s,background .3s}
+.btn-primary{color:var(--night);background:linear-gradient(100deg,var(--pink) 0%,var(--gold) 100%);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.btn-primary:hover{transform:translateY(-3px)}
+.btn-ghost{color:var(--ivory);border:1px solid var(--line);background:rgba(0,0,0,.3)}
+.btn-ghost:hover{background:rgba(0,0,0,.5);transform:translateY(-3px)}
+footer{padding:20px 5vw;text-align:center;font-size:.72rem;letter-spacing:.14em;color:var(--muted);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+footer a{color:var(--muted)}
+.credit{margin-top:6px;font-size:.62rem;opacity:.75;letter-spacing:.08em}
+
+/* login page card */
+main.login{padding-top:4vh}
+.card{width:min(430px,100%);margin-top:26px;background:rgba(4,2,8,.55);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid var(--line);border-radius:16px;padding:24px 26px 20px;text-align:left;box-shadow:0 18px 60px rgba(0,0,0,.55)}
+.tabs{display:flex;gap:10px;margin-bottom:16px}
+.tabs button{flex:1;padding:11px;border:1px solid var(--gold);background:transparent;color:var(--ivory);cursor:pointer;font-family:'Jost',sans-serif;font-weight:500;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;border-radius:999px;transition:background .25s,color .25s}
+.tabs button[aria-pressed=true]{background:linear-gradient(100deg,var(--pink),var(--gold));color:var(--night);border-color:transparent}
+.card h2{font-family:'Playfair Display',serif;font-weight:700;font-size:1.35rem;margin-bottom:3px}
+.card p.sub{color:var(--muted);font-size:.83rem;margin-bottom:6px;letter-spacing:.04em}
+.card label{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:13px;font-weight:500}
+.card input{width:100%;box-sizing:border-box;padding:12px 14px;margin-top:6px;border:1px solid var(--line);background:rgba(0,0,0,.5);color:var(--ivory);font:16px 'Jost',sans-serif;border-radius:8px}
+.card input:focus{outline:none;border-color:var(--gold)}
+#ls{min-height:20px;font-size:.85rem;color:#ffd28a;margin-top:9px;letter-spacing:.03em}
+.go{margin-top:14px;width:100%;padding:14px;border:0;border-radius:999px;background:linear-gradient(100deg,var(--pink) 0%,var(--gold) 100%);color:var(--night);font-family:'Jost',sans-serif;font-weight:600;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:transform .25s}
+.go:hover{transform:translateY(-2px)}
+.tiny{margin-top:13px;font-size:.68rem;color:var(--muted);opacity:.85;text-align:center;letter-spacing:.06em}
+.backrow{margin-top:26px}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<header><img src="crest.png" alt="Delta Sigma Theta crest"><span>ΔΣΘ</span></header>
+<main class="login">
+  <div class="hi">Login</div>
+  <div class="eyebrow">Sisterhood · Scholarship · Service</div>
+  <h1>Delta Sigma Theta</h1>
+  <div class="motto">&ldquo;Intelligence is the Torch of Wisdom&rdquo;</div>
+  <div class="wjc">With Jesus Christ</div>
+  <div class="card">
+    <div class="tabs"><button type="button" data-r="member" aria-pressed="true">Member</button><button type="button" data-r="owner" aria-pressed="false">Owner</button></div>
+    <h2 id="lh">Member login</h2>
+    <p class="sub" id="lp">Open your chapter member inbox on this device.</p>
+    <form id="lf">
+      <label>Your name<input id="ln" maxlength="70" required autocomplete="off"></label>
+      <label id="ll">D9Legacy member code<input id="lc" type="password" required autocomplete="off"></label>
+      <div id="ls"></div>
+      <button class="go" type="submit">Log in</button>
+    </form>
+    <p class="tiny">Pretend login, not real security. Use only your D9Legacy code.</p>
+  </div>
+  <div class="backrow"><a class="btn btn-ghost" href="index.html">Back to chapter page</a></div>
+</main>
+<footer>
+  <div>With Jesus Christ &middot; D9Legacy &middot; Delta Sigma Theta</div>
+  <div class="credit">Background photo: real Delta Sigma Theta members &middot; <a href="https://commons.wikimedia.org/wiki/File:Kamala_Harris_meets_with_Delta_Sigma_Theta_members._02.jpg" target="_blank" rel="noopener">Public domain (Office of Kamala Harris)</a> &middot; via Wikimedia Commons</div>
+</footer>
+<script>
+var MEMBER_CODE = "DeltaOoOop1913", OWNER_CODE = "DeltaTorch1913", EXTRA_OWNER = ["KinteDST1913"], GREEK = "\u0394\u03a3\u0398";
+var role = 'member';
+var tabs = document.querySelectorAll('.tabs button');
+function setRole(r){
+  role = r;
+  tabs.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.r === r)); });
+  document.getElementById('lh').textContent = r === 'owner' ? 'Owner login' : 'Member login';
+  document.getElementById('lp').textContent = r === 'owner' ? 'Review this chapter letters on this device.' : 'Open your chapter member inbox on this device.';
+  document.getElementById('ll').firstChild.textContent = r === 'owner' ? 'D9Legacy owner code' : 'D9Legacy member code';
+  document.getElementById('lc').value = '';
+  document.getElementById('ls').textContent = '';
+}
+tabs.forEach(function(b){ b.onclick = function(){ setRole(b.dataset.r); }; });
+document.getElementById('lf').onsubmit = function(e){
+  e.preventDefault();
+  var n = document.getElementById('ln').value.trim();
+  var c = document.getElementById('lc').value.trim();
+  var st = document.getElementById('ls');
+  var ok = role === 'owner' ? (c === OWNER_CODE || EXTRA_OWNER.indexOf(c) !== -1) : c === MEMBER_CODE;
+  if(!ok){ st.textContent = 'That is not the D9Legacy ' + role + ' code for this chapter. Ask Josh for the right code.'; return; }
+  try{
+    if(role === 'owner'){
+      sessionStorage.setItem('d9legacy:group-owner-session', JSON.stringify({org:GREEK, name:n}));
+      localStorage.removeItem('d9legacy:d9kids-session.v1');
+    } else {
+      sessionStorage.removeItem('d9legacy:group-owner-session');
+      localStorage.setItem('d9legacy:d9kids-session.v1', JSON.stringify({role:'member', name:n}));
+      var u = JSON.parse(localStorage.getItem('d9legacy:d9kids-unlocked.v1') || '[]');
+      if(!Array.isArray(u)) u = [];
+      if(u.indexOf(GREEK) === -1) u.push(GREEK);
+      localStorage.setItem('d9legacy:d9kids-unlocked.v1', JSON.stringify(u));
+    }
+  }catch(_){ st.textContent = 'This browser could not save your login. Allow site storage and try again.'; return; }
+  location.href = 'welcome.html';
+};
+</script>
+</body>
+</html>
