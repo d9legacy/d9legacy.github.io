@@ -11,8 +11,7 @@
     "ΙΦΘ": { name: "Iota Phi Theta", password: "SilverCentaur1963" }
   };
   const additionalOwnerPasswords = {
-    "ΑΦΑ": { name: "Josh", password: "JoshAlpha1906" },
-    "ΔΣΘ": { name: "Kinte", password: "KinteDST1913" }
+    "ΑΦΑ": { name: "Josh", password: "JoshAlpha1906" }
   };
   const sampleLetters = [
     { id: "sample-1", name: "Maya (sample)", group: "Delta Sigma Theta (ΔΣΘ)", why: "I want to help my community and learn to lead like Shirley Chisholm.", bring: "Kindness and a big smile", grade: "4th grade", promise: "Yes, I promise", score: 5, total: 5, date: "Sample letter" },
