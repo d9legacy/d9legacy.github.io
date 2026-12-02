@@ -23,6 +23,7 @@ const go=()=>{
  +'<a class="sp-login-btn" href="login.html" target="_blank" rel="noopener">Login (Owner or Member)</a>'
  +'<a href="interest.html">Interest Sheet</a>'
  +'<a href="/iota/owner-interest.html">Owner Interest Sheet (Iota)</a>'
+ +'<a href="/alpha/owner-interest.html">Owner Interest Sheet (Alpha)</a>'
  +'<div class="sp-note">On this page</div>'+links
  +'<div class="sp-note">More</div>'
  +'<a href="/'+slug+'/">Full '+name+' chapter site</a>'
