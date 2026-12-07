@@ -24,6 +24,7 @@ const go=()=>{
  +'<a href="interest.html">Interest Sheet</a>'
  +'<a href="/iota/owner-interest.html">Owner Interest Sheet (Iota)</a>'
  +'<a href="/alpha/owner-interest.html">Owner Interest Sheet (Alpha)</a>'
+ +'<a href="/zeta/owner-interest.html">Owner Interest Sheet (Zeta)</a>'
  +'<div class="sp-note">On this page</div>'+links
  +'<div class="sp-note">More</div>'
  +'<a href="/hq/">D9Legacy Headquarters</a>'
