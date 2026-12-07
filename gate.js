@@ -17,25 +17,25 @@
   ov.innerHTML =
     '<style>' +
     '#d9gate{position:fixed;inset:0;z-index:2147483647;background:#0b0b0d;display:flex;align-items:center;justify-content:center;font-family:Georgia,\'Times New Roman\',serif;color:#f5d76e;}' +
-    '#d9gate .card{text-align:center;padding:40px 28px;border:2px solid #d4af37;border-radius:14px;background:#111114;box-shadow:0 0 40px rgba(212,175,55,.25);max-width:340px;width:86%;}' +
+    '#d9gate .d9g-card{text-align:center;padding:40px 28px;border:2px solid #d4af37;border-radius:14px;background:#111114;box-shadow:0 0 40px rgba(212,175,55,.25);max-width:340px;width:86%;}' +
     '#d9gate h1{margin:0 0 6px;font-size:30px;letter-spacing:4px;color:#d4af37;}' +
     '#d9gate p{margin:6px 0;font-size:15px;color:#e8d9a0;}' +
-    '#d9gate .lock{font-size:40px;margin-bottom:8px;}' +
+    '#d9gate .d9g-lock{font-size:40px;margin-bottom:8px;}' +
     '#d9gate input{margin:14px 0 10px;width:100%;box-sizing:border-box;padding:12px;font-size:18px;text-align:center;border-radius:8px;border:1px solid #d4af37;background:#0b0b0d;color:#f5d76e;outline:none;letter-spacing:2px;}' +
     '#d9gate button{width:100%;padding:12px;font-size:16px;font-weight:bold;letter-spacing:2px;border:none;border-radius:8px;background:#d4af37;color:#111;cursor:pointer;}' +
-    '#d9gate .err{color:#ff6b6b;font-size:14px;min-height:18px;margin-top:8px;}' +
-    '#d9gate .note{font-size:12px;color:#8f8465;margin-top:14px;}' +
+    '#d9gate .d9g-err{color:#ff6b6b;font-size:14px;min-height:18px;margin-top:8px;}' +
+    '#d9gate .d9g-note{font-size:12px;color:#8f8465;margin-top:14px;}' +
     '</style>' +
-    '<div class="card">' +
-    '<div class="lock">&#128274;</div>' +
+    '<div class="d9g-card">' +
+    '<div class="d9g-lock">&#128274;</div>' +
     '<h1>D9LEGACY</h1>' +
     '<p>This site is closed. Members only.</p>' +
     '<form id="d9gate-form" autocomplete="off">' +
     '<input id="d9gate-input" type="password" placeholder="Enter passcode" />' +
     '<button type="submit">UNLOCK</button>' +
     '</form>' +
-    '<div class="err" id="d9gate-err"></div>' +
-    '<div class="note">Only the owner has the code.</div>' +
+    '<div class="d9g-err" id="d9gate-err"></div>' +
+    '<div class="d9g-note">Only the owner has the code.</div>' +
     '</div>';
 
   document.documentElement.appendChild(ov);
