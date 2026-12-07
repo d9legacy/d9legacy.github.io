@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pick a Chapter | D9Legacy HQ</title>
+<link rel="icon" type="image/jpeg" href="crest.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../showpiece-menu.css?v=1">
+<style>
+:root{
+  --night:#06120c; --night2:#0a1d13;
+  --emerald:#0b6b4a; --emerald-bright:#1fae7c; --emerald-deep:#063a29;
+  --cream:#f6edd3; --cream-soft:#fbf6e7;
+  --gold:#dcc07a; --gold-deep:#b8963f;
+  --ivory:#f6f0e2; --muted:#b9c9bd;
+  --card:rgba(250,243,227,.045); --line:rgba(220,192,122,.28);
+  --pink:var(--emerald-bright); --green-bright:var(--emerald-bright);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--night);color:var(--ivory);font-family:'Jost',sans-serif;font-weight:300;letter-spacing:.02em}
+img{max-width:100%}
+a{color:var(--emerald-bright)}
+header.hero{position:relative;text-align:center;padding:9vh 6vw 8vh;background:radial-gradient(1100px 620px at 50% -8%,rgba(31,174,124,.22),transparent 60%),linear-gradient(180deg,var(--night2),var(--night))}
+.crest-ring{width:min(320px,64vw);margin:0 auto 30px;border-radius:50%;padding:10px;background:conic-gradient(from 20deg,var(--gold-deep),var(--gold),#f4e2ae,var(--gold),var(--gold-deep));box-shadow:0 0 70px rgba(220,192,122,.35),0 24px 70px rgba(0,0,0,.6)}
+.crest-ring img{display:block;width:100%;border-radius:50%;border:6px solid var(--night)}
+.eyebrow{font-size:.78rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:16px}
+h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.4rem,7.5vw,5rem);line-height:1.05;color:var(--cream)}
+h1 .legacy{display:block;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2rem,5.5vw,3.6rem);color:var(--gold);margin-top:6px}
+.office{display:inline-block;margin-top:22px;padding:9px 28px;border:1px solid var(--line);border-radius:999px;font-size:.74rem;letter-spacing:.4em;text-transform:uppercase;color:var(--ivory);background:rgba(0,0,0,.35)}
+.wjc{font-size:.82rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-top:18px}
+.est{margin-top:8px;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+nav#nav{position:sticky;top:0;z-index:900;background:rgba(6,18,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 5vw}
+nav#nav .nav-links{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;padding:15px 0}
+nav#nav a{color:var(--cream);text-decoration:none;font-size:.76rem;letter-spacing:.26em;text-transform:uppercase;font-weight:500}
+nav#nav a:hover{color:var(--emerald-bright)}
+section{padding:9vh 6vw}
+.sec-title{text-align:center;margin-bottom:48px}
+.sec-title .over{font-size:.74rem;letter-spacing:.44em;text-transform:uppercase;color:var(--emerald-bright);font-weight:500;margin-bottom:12px}
+.sec-title h2{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(1.9rem,4.6vw,3rem);color:var(--cream)}
+.sec-title .rule{width:64px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto 0}
+.lobby{background:linear-gradient(180deg,var(--night),var(--night2))}
+.lobby .lead{max-width:760px;margin:0 auto;text-align:center;color:var(--muted);line-height:1.9;font-size:1.06rem}
+.lobby .lead b{color:var(--cream);font-weight:500}
+.stats{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:44px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:22px 30px;background:var(--card);min-width:150px;text-align:center}
+.stat .n{font-family:'Playfair Display',serif;font-weight:900;font-size:2rem;color:var(--gold)}
+.stat .l{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.org-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;max-width:1150px;margin:0 auto}
+.org-card{position:relative;border:1px solid var(--line);border-radius:18px;padding:26px 24px;background:var(--card);text-decoration:none;color:var(--ivory);transition:transform .3s,border-color .3s}
+.org-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.org-card .gk{font-family:'Playfair Display',serif;font-weight:700;font-size:1.7rem;color:var(--gold);letter-spacing:.06em}
+.org-card .on{font-family:'Playfair Display',serif;font-size:1.02rem;color:var(--cream);margin-top:8px}
+.org-card .ch{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--emerald-bright);margin-top:8px}
+.org-card .ow{font-size:.86rem;color:var(--muted);margin-top:12px;line-height:1.6}
+.org-card .ow b{color:var(--ivory);font-weight:500}
+.org-card .go-arrow{display:inline-block;margin-top:14px;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.announce{max-width:820px;margin:0 auto;display:grid;gap:16px}
+.note{border-left:4px solid var(--emerald-bright);border-radius:0 14px 14px 0;background:var(--card);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 24px}
+.note .d{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.note p{color:var(--ivory);line-height:1.75;margin-top:8px;font-size:.98rem}
+.steps{max-width:900px;margin:0 auto;display:grid;gap:18px}
+.step{display:flex;gap:20px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:22px 26px;background:var(--card)}
+.step .num{font-family:'Playfair Display',serif;font-weight:900;font-size:1.6rem;color:var(--emerald-bright);min-width:44px}
+.step h3{font-family:'Playfair Display',serif;color:var(--cream);font-size:1.1rem;margin-bottom:6px}
+.step p{color:var(--muted);line-height:1.7;font-size:.95rem}
+.contact-card{max-width:720px;margin:0 auto;text-align:center;border:1px solid var(--line);border-radius:20px;padding:44px 34px;background:var(--card)}
+.contact-card h3{font-family:'Playfair Display',serif;color:var(--cream);font-size:1.5rem;margin-bottom:14px}
+.contact-card p{color:var(--muted);line-height:1.8}
+.contact-card .line{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--gold);margin:16px 0 6px;letter-spacing:.06em}
+.ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.btn{text-decoration:none;font-weight:500;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;padding:15px 32px;border-radius:999px;transition:transform .3s}
+.btn-primary{color:var(--night);background:linear-gradient(100deg,var(--emerald-bright) 0%,var(--gold) 100%);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.btn-primary:hover{transform:translateY(-3px)}
+.btn-ghost{color:var(--ivory);border:1px solid var(--line);background:rgba(0,0,0,.3)}
+.btn-ghost:hover{background:rgba(0,0,0,.5);transform:translateY(-3px)}
+footer{border-top:1px solid var(--line);padding:56px 6vw 44px;text-align:center;background:#040d08}
+footer img{width:64px;border-radius:50%;opacity:.95;margin-bottom:16px;border:2px solid var(--gold-deep)}
+footer .f-title{font-family:'Playfair Display',serif;letter-spacing:.16em;font-size:.95rem;color:var(--cream)}
+footer .f-line{color:var(--muted);font-size:.82rem;margin-top:10px;letter-spacing:.08em;line-height:1.9}
+footer .f-wjc{color:var(--gold);font-size:.76rem;letter-spacing:.3em;text-transform:uppercase;margin-top:14px}
+footer a{color:var(--emerald-bright);text-decoration:none}
+footer a:hover{color:var(--gold)}
+
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:1150px;margin:0 auto}
+.pick-grid .org-card{padding:0;overflow:hidden}
+.pick-grid .card-main{display:block;padding:26px 24px 20px;text-decoration:none;color:var(--ivory)}
+.pick-grid .sheet-link{display:block;border-top:1px solid var(--line);padding:13px 24px;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--emerald-bright);text-decoration:none;background:rgba(0,0,0,.25)}
+.pick-grid .sheet-link:hover{color:var(--gold)}
+.pick-note{max-width:760px;margin:0 auto 40px;text-align:center;color:var(--muted);line-height:1.9;font-size:1.02rem}
+.pick-note b{color:var(--cream);font-weight:500}
+</style>
+</head>
+<body>
+<header class="hero" style="padding:7vh 6vw 6vh">
+  <div class="crest-ring" style="width:min(180px,44vw)"><img src="crest.jpg" alt="Divine Nine Legacy crest"></div>
+  <div class="eyebrow">D9Legacy Headquarters</div>
+  <h1>Pick a <span class="legacy">Chapter</span></h1>
+  <div class="wjc">With Jesus Christ</div>
+</header>
+<nav id="nav" aria-label="HQ sections">
+  <div class="nav-links">
+    <a href="index.html">HQ Home</a>
+    <a href="index.html#announcements">Announcements</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="/">Back to D9Legacy</a>
+  </div>
+</nav>
+
+<section class="lobby" id="pick">
+  <div class="sec-title"><p class="over">Front Desk</p><h2>Choose Your Organization</h2><div class="rule"></div></div>
+  <p class="pick-note">Every chapter has its own website. <b>Pick the one that fits you</b>, visit its page, and fill out that chapter's interest sheet right there - pick Omega, stay on Omega. The chapter owner reviews your sheet, and if you are accepted you get an official acceptance letter. You chose them, so they chose you.</p>
+  <div class="pick-grid">
+    <div class="org-card"><a class="card-main" href="/aka/"><div class="gk">ΑΚΑ</div><div class="on">Alpha Kappa Alpha</div><div class="ch">Alpha Rho Chapter</div><div class="ow">Owner: <b>Jaylee D. Strong</b><br>Co-Owner: <b>Skylar J. Nicholas</b></div><span class="go-arrow">Visit chapter &rarr;</span></a><a class="sheet-link" href="/aka/interest.html">Interest sheet &rarr;</a></div>
+    <div class="org-card"><a class="card-main" href="/dst/"><div class="gk">ΔΣΘ</div><div class="on">Delta Sigma Theta</div><div class="ch">Gamma Phi Chapter</div><div class="ow">Owner: <b>Skylar J. Nicholas</b><br>First Member: <b>Red Jay</b></div><span class="go-arrow">Visit chapter &rarr;</span></a><a class="sheet-link" href="/dst/interest.html">Interest sheet &rarr;</a></div>
+    <div class="org-card"><a class="card-main" href="/zeta/"><div class="gk">ΖΦΒ</div><div class="on">Zeta Phi Beta</div><div class="ch">Tau Gamma Chapter</div><div class="ow">Owner: <b>Skylar Nicholas</b></div><span class="go-arrow">Visit chapter &rarr;</span></a><a class="sheet-link" href="/zeta/interest.html">Interest sheet &rarr;</a></div>
+    <div class="org-card"><a class="card-main" href="/sigma/"><div class="gk">ΣΓΡ</div><div class="on">Sigma Gamma Rho</div><div class="ch">Nu Delta Chapter</div><div class="ow">Owner: <b>Ivory Cooper</b></div><span class="go-arrow">Visit chapter &rarr;</span></a><a class="sheet-link" href="/sigma/interest.html">Interest sheet &rarr;</a></div>
+    <div class="org-card"><a class="card-main" href="/alpha/"><div class="gk">ΑΦΑ</div><div class="on">Alpha Phi Alpha</div><div class="ch">Theta Kappa Chapter</div><div class="ow"><b>Owner seat open</b> - apply on the chapter page</div><span class="go-arrow">Visit chapter &rarr;</span></a><a class="sheet-link" href="/alpha/interest.html">Interest sheet &rarr;</a></div>
+    <div class="org-card"><a class="card-main" href="/kappa/"><div class="gk">ΚΑΨ</div><div class="on">Kappa Alpha Psi</div><div class="ch">Mu Omega Chapter</div><div class="ow">Owner: <b>Christopher Smith</b></div><span class="go-arrow">Visit chapter &rarr;</span></a><a class="sheet-link" href="/kappa/interest.html">Interest sheet &rarr;</a></div>
+    <div class="org-card"><a class="card-main" href="/omega/"><div class="gk">ΩΨΦ</div><div class="on">Omega Psi Phi</div><div class="ch">Pi Beta Chapter</div><div class="ow">Owner: <b>Joshua Samuel</b></div><span class="go-arrow">Visit chapter &rarr;</span></a><a class="sheet-link" href="/omega/interest.html">Interest sheet &rarr;</a></div>
+    <div class="org-card"><a class="card-main" href="/pbs/"><div class="gk">ΦΒΣ</div><div class="on">Phi Beta Sigma</div><div class="ch">Lambda Xi Chapter</div><div class="ow">Owner: <b>Josh</b></div><span class="go-arrow">Visit chapter &rarr;</span></a><a class="sheet-link" href="/pbs/interest.html">Interest sheet &rarr;</a></div>
+    <div class="org-card"><a class="card-main" href="/iota/"><div class="gk">ΙΦΘ</div><div class="on">Iota Phi Theta</div><div class="ch">Chi Alpha Chapter</div><div class="ow"><b>Owner seat open</b> - apply on the chapter page</div><span class="go-arrow">Visit chapter &rarr;</span></a><a class="sheet-link" href="/iota/interest.html">Interest sheet &rarr;</a></div>
+  </div>
+</section>
+
+<footer>
+  <img src="crest.jpg" alt="Divine Nine Legacy crest">
+  <div class="f-title">DIVINE NINE LEGACY HEADQUARTERS</div>
+  <div class="f-line">Fan-made, kid-friendly. Not an official website of any organization.<br>Questions or ideas? Text the D9Legacy line: <b>(678) 734-0325</b> &middot; Follow <b>@d9legacy7</b> on TikTok.<br>Started in 1906. Est. by Josh in 2026.</div>
+  <div class="f-wjc">With Jesus Christ</div>
+</footer>
+
+<script>
+(function(){
+  var go=function(){
+    if(document.getElementById('sp-btn'))return;
+    document.body.classList.add('sp-has-menu');
+    var btn=document.createElement('button');btn.id='sp-btn';btn.type='button';btn.setAttribute('aria-label','Open menu');
+    btn.innerHTML='<span>MENU</span><span class="b" aria-hidden="true"><i></i><i></i><i></i></span>';
+    var d=document.createElement('dialog');d.id='sp-dlg';
+    d.innerHTML='<div class="sp-top"><strong>D9LEGACY HQ</strong><button type="button" id="sp-x">Close &times;</button></div><nav>'
+      +'<a class="sp-login-btn" href="login.html" target="_blank" rel="noopener">Login (HQ Staff)</a>'
+      +'<div class="sp-note">Headquarters</div>'
+      +'<a href="index.html">HQ Home</a>'
+      +'<a href="index.html#announcements">Announcements</a>'
+      +'<a href="index.html#contact">Contact</a>'
+      +'<div class="sp-note">The nine chapters</div>'
+      +'<a href="/aka/">Alpha Kappa Alpha</a>'
+      +'<a href="/dst/">Delta Sigma Theta</a>'
+      +'<a href="/zeta/">Zeta Phi Beta</a>'
+      +'<a href="/sigma/">Sigma Gamma Rho</a>'
+      +'<a href="/alpha/">Alpha Phi Alpha</a>'
+      +'<a href="/kappa/">Kappa Alpha Psi</a>'
+      +'<a href="/omega/">Omega Psi Phi</a>'
+      +'<a href="/pbs/">Phi Beta Sigma</a>'
+      +'<a href="/iota/">Iota Phi Theta</a>'
+      +'<div class="sp-note">More</div>'
+      +'<a href="/">Back to D9Legacy</a></nav>';
+    document.body.append(btn,d);
+    btn.onclick=function(){d.showModal()};
+    d.querySelector('#sp-x').onclick=function(){d.close()};
+    d.addEventListener('click',function(e){if(e.target===d||e.target.closest('a'))d.close()});
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
+</body>
+</html>
