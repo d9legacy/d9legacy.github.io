@@ -30,7 +30,7 @@ const go=()=>{
  +'<a href="/hq/">D9Legacy Headquarters</a>'
  +'<a href="/'+slug+'/">Full '+name+' chapter site</a>'
  +'<a href="/'+slug+'/directory.html">Chapter Directory</a>'
- +'<a href="/">Back to D9Legacy</a></nav>';
+ +'<a href="/hq/">Back to D9Legacy</a></nav>';
  document.body.append(btn,d);
  btn.onclick=()=>d.showModal();
  d.querySelector('#sp-x').onclick=()=>d.close();

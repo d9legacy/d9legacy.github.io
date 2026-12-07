@@ -48,7 +48,7 @@
         <input id="d9-owner-password" type="password" autocomplete="off" style="box-sizing:border-box;width:100%;max-width:520px;padding:10px;border:1px solid #bfb4ad;border-radius:4px;font:inherit">
         <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
           <button type="submit" class="file-button" style="cursor:pointer">Open owner inbox</button>
-          <a href="/" class="file-button" style="text-decoration:none">Back to D9Legacy</a>
+          <a href="/hq/" class="file-button" style="text-decoration:none">Back to D9Legacy</a>
         </div>
       </form>
       <p id="d9-owner-status" role="status" aria-live="polite" style="margin:10px 0 0;color:#8b2424"></p>
