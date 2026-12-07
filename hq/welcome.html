@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome | D9Legacy Headquarters</title>
+<link rel="icon" type="image/jpeg" href="crest.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#06120c; --night2:#0a1d13;
+  --emerald-bright:#1fae7c; --cream:#f6edd3;
+  --gold:#dcc07a; --gold-deep:#b8963f;
+  --ivory:#f6f0e2; --muted:#b9c9bd;
+  --line:rgba(220,192,122,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(900px 600px at 50% -10%,rgba(31,174,124,.25),transparent 60%),linear-gradient(180deg,var(--night2),var(--night));color:var(--ivory);font-family:'Jost',sans-serif;font-weight:300;min-height:100vh;display:flex;flex-direction:column;letter-spacing:.02em}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8vh 6vw}
+.crest-ring{width:min(230px,52vw);margin:0 auto 26px;border-radius:50%;padding:8px;background:conic-gradient(from 20deg,var(--gold-deep),var(--gold),#f4e2ae,var(--gold),var(--gold-deep));box-shadow:0 0 60px rgba(220,192,122,.35),0 20px 60px rgba(0,0,0,.6)}
+.crest-ring img{display:block;width:100%;border-radius:50%;border:5px solid var(--night)}
+.eyebrow{font-size:.78rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:16px}
+h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2rem,6.5vw,4rem);line-height:1.08;color:var(--cream)}
+.hi{font-family:'Great Vibes',cursive;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--emerald-bright);margin:12px 0}
+.role{display:inline-block;margin-top:18px;padding:8px 24px;border:1px solid var(--line);border-radius:999px;font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--ivory);background:rgba(0,0,0,.35)}
+.wjc{font-size:.82rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:18px}
+.ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{text-decoration:none;font-weight:500;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;padding:15px 32px;border-radius:999px;transition:transform .3s}
+.btn-primary{color:var(--night);background:linear-gradient(100deg,var(--emerald-bright) 0%,var(--gold) 100%)}
+.btn-primary:hover{transform:translateY(-3px)}
+.btn-ghost{color:var(--ivory);border:1px solid var(--line);background:rgba(0,0,0,.3)}
+.btn-ghost:hover{background:rgba(0,0,0,.5);transform:translateY(-3px)}
+footer{padding:20px 5vw;text-align:center;font-size:.72rem;letter-spacing:.14em;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <div class="crest-ring"><img src="crest.jpg" alt="Divine Nine Legacy crest"></div>
+  <div class="eyebrow">D9Legacy Headquarters</div>
+  <div class="hi" id="wh">Welcome!</div>
+  <h1 id="wn">HQ Staff</h1>
+  <div class="role" id="wr">Front Desk</div>
+  <div class="wjc">With Jesus Christ</div>
+  <div class="ctas">
+    <a class="btn btn-primary" href="index.html">Enter the HQ lobby</a>
+    <a class="btn btn-ghost" href="/">Back to D9Legacy</a>
+  </div>
+</main>
+<footer><div>With Jesus Christ &middot; D9Legacy Headquarters &middot; Est. 2026</div></footer>
+<script>
+try{
+  var s = JSON.parse(sessionStorage.getItem('d9legacy:hq-session') || 'null');
+  if(s && s.name){
+    document.getElementById('wn').textContent = s.name;
+    document.getElementById('wr').textContent = s.role === 'founder' ? 'Founder Office' : 'Front Desk';
+    document.getElementById('wh').textContent = s.role === 'founder' ? 'Welcome back, Founder!' : 'Welcome to the office!';
+  }
+}catch(_){}
+</script>
+</body>
+</html>

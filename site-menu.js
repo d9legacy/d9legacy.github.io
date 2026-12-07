@@ -46,7 +46,7 @@
       nav.append(copy);
     });
     const features = [
-      ['Chapter Locator','/locator.html'],['Nine Spotlights','/spotlights.html'],['D9 History','/history.html'],
+      ['D9Legacy Headquarters','/hq/'],['Chapter Locator','/locator.html'],['Nine Spotlights','/spotlights.html'],['D9 History','/history.html'],
       ['Founders Timeline','/timeline.html'],['Compare Orgs','/compare.html'],['Greek Alphabet','/greek-alphabet.html'],
       ['Achievements','/achievements.html'],['Awards','/awards.html'],['Collab Wall','/collab-wall.html'],
       ['Guestbook','/guestbook.html'],['Newsletter','/newsletter.html'],['Certificates','/certificates.html'],

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | D9Legacy Headquarters</title>
+<link rel="icon" type="image/jpeg" href="crest.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#06120c; --night2:#0a1d13;
+  --emerald:#0b6b4a; --emerald-bright:#1fae7c;
+  --cream:#f6edd3; --gold:#dcc07a; --gold-deep:#b8963f;
+  --ivory:#f6f0e2; --muted:#b9c9bd;
+  --line:rgba(220,192,122,.28);
+  --pink:var(--emerald-bright);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--night);color:var(--ivory);font-family:'Jost',sans-serif;font-weight:300;min-height:100vh;display:flex;flex-direction:column;letter-spacing:.02em}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 600px at 50% -10%,rgba(31,174,124,.25),transparent 60%),linear-gradient(180deg,var(--night2),var(--night))}
+header{display:flex;align-items:center;gap:12px;padding:18px 5vw}
+header img{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold-deep);filter:drop-shadow(0 0 10px rgba(220,192,122,.55))}
+header span{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;letter-spacing:.14em}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4vh 6vw 6vh}
+.eyebrow{font-size:.78rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:18px}
+h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2rem,6.5vw,4rem);line-height:1.05;margin-bottom:10px;color:var(--cream)}
+.hi{font-family:'Great Vibes',cursive;font-size:clamp(1.9rem,5vw,3rem);color:var(--emerald-bright);margin-bottom:14px}
+.wjc{font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:12px}
+.card{width:min(430px,100%);margin-top:26px;background:rgba(3,10,7,.6);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid var(--line);border-radius:16px;padding:24px 26px 20px;text-align:left;box-shadow:0 18px 60px rgba(0,0,0,.55)}
+.tabs{display:flex;gap:10px;margin-bottom:16px}
+.tabs button{flex:1;padding:11px;border:1px solid var(--gold);background:transparent;color:var(--ivory);cursor:pointer;font-family:'Jost',sans-serif;font-weight:500;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;border-radius:999px;transition:background .25s,color .25s}
+.tabs button[aria-pressed=true]{background:linear-gradient(100deg,var(--emerald-bright),var(--gold));color:var(--night);border-color:transparent}
+.card h2{font-family:'Playfair Display',serif;font-weight:700;font-size:1.35rem;margin-bottom:3px}
+.card p.sub{color:var(--muted);font-size:.83rem;margin-bottom:6px;letter-spacing:.04em}
+.card label{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:13px;font-weight:500}
+.card input{width:100%;box-sizing:border-box;padding:12px 14px;margin-top:6px;border:1px solid var(--line);background:rgba(0,0,0,.5);color:var(--ivory);font:16px 'Jost',sans-serif;border-radius:8px}
+.card input:focus{outline:none;border-color:var(--gold)}
+#ls{min-height:20px;font-size:.85rem;color:#ffd28a;margin-top:9px;letter-spacing:.03em}
+.go{margin-top:14px;width:100%;padding:14px;border:0;border-radius:999px;background:linear-gradient(100deg,var(--emerald-bright) 0%,var(--gold) 100%);color:var(--night);font-family:'Jost',sans-serif;font-weight:600;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:transform .25s}
+.go:hover{transform:translateY(-2px)}
+.tiny{margin-top:13px;font-size:.68rem;color:var(--muted);opacity:.85;text-align:center;letter-spacing:.06em}
+.btn{text-decoration:none;font-weight:500;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;padding:15px 32px;border-radius:999px;transition:transform .3s}
+.btn-ghost{color:var(--ivory);border:1px solid var(--line);background:rgba(0,0,0,.3)}
+.btn-ghost:hover{background:rgba(0,0,0,.5);transform:translateY(-3px)}
+.backrow{margin-top:26px}
+footer{padding:20px 5vw;text-align:center;font-size:.72rem;letter-spacing:.14em;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<header><img src="crest.jpg" alt="Divine Nine Legacy crest"><span>D9LEGACY HQ</span></header>
+<main>
+  <div class="hi">Login</div>
+  <div class="eyebrow">Main Office &middot; Est. 2026</div>
+  <h1>Divine Nine Legacy Headquarters</h1>
+  <div class="wjc">With Jesus Christ</div>
+  <div class="card">
+    <div class="tabs"><button type="button" data-r="staff" aria-pressed="true">Staff</button><button type="button" data-r="founder" aria-pressed="false">Founder</button></div>
+    <h2 id="lh">Staff login</h2>
+    <p class="sub" id="lp">Open the HQ front desk on this device.</p>
+    <form id="lf">
+      <label>Username<input id="ln" maxlength="70" required autocomplete="off"></label>
+      <label>Password<input id="lc" type="password" required autocomplete="off"></label>
+      <div id="ls"></div>
+      <button class="go" type="submit">Log in</button>
+    </form>
+    <p class="tiny">Pretend login, not real security. Use only your D9Legacy password.</p>
+  </div>
+  <div class="backrow"><a class="btn btn-ghost" href="index.html">Back to HQ</a></div>
+</main>
+<footer>
+  <div>With Jesus Christ &middot; D9Legacy Headquarters</div>
+</footer>
+<script>
+var STAFF_CODE = "LegacyCrown2026", FOUNDER_CODE = "D9Founder1906";
+var role = 'staff';
+var tabs = document.querySelectorAll('.tabs button');
+function setRole(r){
+  role = r;
+  tabs.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.r === r)); });
+  document.getElementById('lh').textContent = r === 'founder' ? 'Founder login' : 'Staff login';
+  document.getElementById('lp').textContent = r === 'founder' ? 'Open the founder office on this device.' : 'Open the HQ front desk on this device.';
+  document.getElementById('lc').value = '';
+  document.getElementById('ls').textContent = '';
+}
+tabs.forEach(function(b){ b.onclick = function(){ setRole(b.dataset.r); }; });
+document.getElementById('lf').onsubmit = function(e){
+  e.preventDefault();
+  var n = document.getElementById('ln').value.trim();
+  var c = document.getElementById('lc').value.trim();
+  var st = document.getElementById('ls');
+  var ok = role === 'founder' ? c === FOUNDER_CODE : c === STAFF_CODE;
+  if(!ok){ st.textContent = 'Wrong username or password for the HQ. Ask Josh for the right one.'; return; }
+  try{
+    sessionStorage.setItem('d9legacy:hq-session', JSON.stringify({role:role, name:n}));
+  }catch(_){ st.textContent = 'This browser could not save your login. Allow site storage and try again.'; return; }
+  location.href = 'welcome.html';
+};
+</script>
+</body>
+</html>

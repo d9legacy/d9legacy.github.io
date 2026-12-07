@@ -26,6 +26,7 @@ const go=()=>{
  +'<a href="/alpha/owner-interest.html">Owner Interest Sheet (Alpha)</a>'
  +'<div class="sp-note">On this page</div>'+links
  +'<div class="sp-note">More</div>'
+ +'<a href="/hq/">D9Legacy Headquarters</a>'
  +'<a href="/'+slug+'/">Full '+name+' chapter site</a>'
  +'<a href="/'+slug+'/directory.html">Chapter Directory</a>'
  +'<a href="/">Back to D9Legacy</a></nav>';
