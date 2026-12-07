@@ -1,6 +1,73 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><title>D9Legacy</title>
-<meta http-equiv="refresh" content="0; url=/hq/">
-<link rel="canonical" href="https://d9legacy.github.io/hq/">
-<script>location.replace('/hq/');</script></head>
-<body><a href="/hq/">Go to D9Legacy Headquarters</a></body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D9Legacy - Out of Order</title>
+<link rel="canonical" href="https://d9legacy.github.io/">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, #1a1a1a 0%, #000 75%);
+    color: #f5d76e;
+    font-family: Georgia, 'Times New Roman', serif;
+    text-align: center;
+    padding: 24px;
+  }
+  .card {
+    border: 2px solid #d4af37;
+    border-radius: 18px;
+    padding: 48px 36px;
+    max-width: 520px;
+    width: 100%;
+    background: rgba(0,0,0,0.6);
+    box-shadow: 0 0 40px rgba(212,175,55,0.25);
+  }
+  .crown { font-size: 56px; margin-bottom: 12px; }
+  h1 {
+    font-size: 30px;
+    letter-spacing: 3px;
+    color: #d4af37;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .brand { font-size: 14px; letter-spacing: 4px; color: #999; text-transform: uppercase; margin-bottom: 28px; }
+  .until {
+    font-size: 20px;
+    color: #f5d76e;
+    margin-bottom: 8px;
+  }
+  .date {
+    font-size: 26px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+  .note { font-size: 14px; color: #bbb; line-height: 1.6; }
+  .footer { margin-top: 28px; font-size: 12px; color: #666; letter-spacing: 2px; }
+</style>
+<script>
+  // Reopen: Dec 25, 2026 at 12:00 PM America/Chicago (CST = UTC-6)
+  var REOPEN = new Date('2026-12-25T12:00:00-06:00').getTime();
+  if (Date.now() >= REOPEN) {
+    location.replace('/hq/');
+  }
+</script>
+</head>
+<body>
+  <div class="card">
+    <div class="crown">&#128081;</div>
+    <h1>Out of Order</h1>
+    <div class="brand">D9Legacy</div>
+    <div class="until">until</div>
+    <div class="date">Dec 25th 2026 @ 12:00 PM</div>
+    <div class="note">This web is closed right now. Come back Christmas Day at noon and D9Legacy will be open again.</div>
+    <div class="footer">Started in 1906. Est. by Josh in 2026.</div>
+  </div>
+  <noscript><p style="margin-top:16px"><a href="/hq/" style="color:#d4af37">Go to D9Legacy Headquarters</a></p></noscript>
+</body>
+</html>
