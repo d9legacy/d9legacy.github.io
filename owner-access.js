@@ -6,7 +6,7 @@
     "ΩΨΦ": { name: "Omega Psi Phi", password: "PurpleQue1911" },
     "ΔΣΘ": { name: "Delta Sigma Theta", password: "DeltaTorch1913" },
     "ΦΒΣ": { name: "Phi Beta Sigma", password: "BlueSigma1914" },
-    "ΖΦΒ": { name: "Zeta Phi Beta", password: "WhiteDove1920" },
+    "ΖΦΒ": { name: "Zeta Phi Beta", password: "PearlCrown1920" },
     "ΣΓΡ": { name: "Sigma Gamma Rho", password: "RoyalPoodle1922" },
     "ΙΦΘ": { name: "Iota Phi Theta", password: "SilverCentaur1963" }
   };
