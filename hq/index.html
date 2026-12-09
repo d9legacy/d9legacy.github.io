@@ -87,6 +87,39 @@ footer a:hover{color:var(--gold)}
 </style>
 </head>
 <body>
+<!-- D9 comeback event: shows only on/after Dec 25, 2026 12:00 PM America/Chicago -->
+<style>
+#d9back{position:relative;z-index:50;font-family:'Jost',Georgia,sans-serif;text-align:center;color:#f6edd3}
+#d9back.big{padding:34px 18px 30px;background:radial-gradient(ellipse at 50% 0%,#0b6b4a 0%,#063a29 55%,#06120c 100%);border-bottom:2px solid #dcc07a;box-shadow:0 8px 40px rgba(220,192,122,.28);animation:d9drop .9s cubic-bezier(.2,.9,.3,1.2) both;overflow:hidden}
+#d9back.big .k{font-size:12px;letter-spacing:5px;color:#dcc07a;text-transform:uppercase}
+#d9back.big h2{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(38px,9vw,76px);margin:8px 0 6px;letter-spacing:3px;background:linear-gradient(90deg,#b8963f,#f6e3a1,#dcc07a,#f6e3a1,#b8963f);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:d9shine 3.5s linear infinite}
+#d9back.big p{margin:4px auto 0;max-width:560px;font-size:16px;color:#f6edd3}
+#d9back.big .x{position:absolute;top:8px;right:12px;background:none;border:0;color:#dcc07a;font-size:22px;cursor:pointer}
+#d9back.big i{position:absolute;top:-12px;width:8px;height:14px;background:#dcc07a;opacity:.9;animation:d9fall linear forwards}
+#d9back.small{display:inline-block;margin:10px 12px;padding:6px 14px;border:1px solid rgba(220,192,122,.45);border-radius:999px;background:rgba(11,107,74,.35);font-size:13px;letter-spacing:1px;color:#dcc07a}
+@keyframes d9drop{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes d9shine{to{background-position:-250% 0}}
+@keyframes d9fall{to{transform:translateY(260px) rotate(540deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){#d9back *,#d9back{animation:none!important}}
+</style>
+<div id="d9back" hidden></div>
+<script>
+// WE'RE BACK: Dec 25, 2026 12:00 PM America/Chicago (CST = UTC-6). Big for 48h, then a small note.
+function d9BackMode(now){
+  var T=new Date('2026-12-25T12:00:00-06:00').getTime();
+  if(now<T)return 'none';
+  return now<T+48*3600*1000?'big':'small';
+}
+(function(){
+  var m=d9BackMode(Date.now()),el=document.getElementById('d9back');
+  if(!el||m==='none')return;
+  el.hidden=false;
+  if(m==='small'){el.className='small';el.textContent='\u2728 D9Legacy is back since Dec 25, 2026';return;}
+  el.className='big';
+  el.innerHTML='<button class="x" aria-label="Close" onclick="document.getElementById(\'d9back\').hidden=true">\u00d7</button><div class="k">\ud83d\udea8 Out of order is over</div><h2>WE\u2019RE BACK</h2><p>D9Legacy is open again. Welcome home. Est. 2026.</p>';
+  for(var i=0;i<28;i++){var c=document.createElement('i');c.style.left=(Math.random()*100)+'%';c.style.animationDuration=(2+Math.random()*3)+'s';c.style.animationDelay=(Math.random()*1.5)+'s';c.style.background=['#dcc07a','#1fae7c','#f6edd3'][i%3];el.appendChild(c);}
+})();
+</script>
 <header class="hero">
   <div class="crest-ring"><img src="crest.jpg" alt="Divine Nine Legacy crest"></div>
   <div class="eyebrow">The Official Office</div>
