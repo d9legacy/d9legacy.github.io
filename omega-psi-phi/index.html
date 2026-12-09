@@ -1,427 +1,69 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/gate.js"></script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Omega Psi Phi Fraternity, Inc. - A D9Legacy Chapter</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=rb1">
-<link rel="stylesheet" href="../site-menu.css?v=menu1">
-<script src="../site-menu.js?v=hq1" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omega Psi Phi - Out of Order | D9Legacy</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, #1a1a1a 0%, #000 75%);
+    color: #f5d76e;
+    font-family: Georgia, 'Times New Roman', serif;
+    text-align: center;
+    padding: 24px;
+  }
+  .card {
+    border: 2px solid #d4af37;
+    border-radius: 18px;
+    padding: 48px 36px;
+    max-width: 520px;
+    width: 100%;
+    background: rgba(0,0,0,0.6);
+    box-shadow: 0 0 40px rgba(212,175,55,0.25);
+  }
+  .crown { font-size: 56px; margin-bottom: 12px; }
+  h1 {
+    font-size: 30px;
+    letter-spacing: 3px;
+    color: #d4af37;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .brand { font-size: 14px; letter-spacing: 4px; color: #999; text-transform: uppercase; margin-bottom: 28px; }
+  .org { font-size: 20px; color: #f5d76e; margin-bottom: 16px; }
+  .note { font-size: 14px; color: #bbb; line-height: 1.6; }
+  .btns { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .btn {
+    display: block;
+    padding: 12px 18px;
+    border: 1px solid #d4af37;
+    border-radius: 999px;
+    color: #f5d76e;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  .btn:hover { background: rgba(212,175,55,0.15); }
+  .footer { margin-top: 28px; font-size: 12px; color: #666; letter-spacing: 2px; }
+</style>
 </head>
 <body>
-<div class="frame"></div>
-<div class="wrap">
-
-  <div class="topbar">
-    <span>Founded November 17, 1911 &bull; Howard University</span>
-    <span><a href="https://d9legacy.github.io/">&#10013; A D9Legacy Chapter</a></span>
+  <div class="card">
+    <div class="crown">&#128081;</div>
+    <h1>Out of Order</h1>
+    <div class="brand">D9Legacy</div>
+    <div class="org">Omega Psi Phi</div>
+    <div class="note">This old web is retired for good and is not coming back. Omega Psi Phi has a brand new page on D9Legacy now.</div>
+    <div class="btns">
+      <a class="btn" href="/omega/">Visit the new Omega Psi Phi page</a>
+      <a class="btn" href="/hq/">D9Legacy Headquarters</a>
+    </div>
+    <div class="footer">Started in 1906. Est. by Josh in 2026.</div>
   </div>
-
-  <header class="site">
-    <img class="crestlogo crestimg" src="crest.png" alt="Omega Psi Phi crest" width="89" height="89">
-    <div class="brand">
-      <small>The Divine Nine</small>
-      <h1>OMEGA PSI PHI</h1>
-      <div class="inc">FRATERNITY, INC.</div>
-    </div>
-    <nav class="main">
-      <a class="here" href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="history.html">History</a>
-      <a href="founders.html">Founders</a>
-      <a href="programs.html">Programs</a>
-      <a href="leadership.html">Leadership</a>
-      <a href="famous.html">Famous Ques</a>
-      <a href="chapters.html">Chapters</a>
-      <a href="scholarship.html">Scholarship</a>
-      <a href="news.html">News</a>
-      <a href="interest.html">Interest</a>
-      <a href="join.html">Join Omega</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </header>
-
-  <section class="hero" id="about">
-    <div class="kicker">Est. 1911</div>
-    <img class="crest crestimg" src="crest.png" alt="The official crest of Omega Psi Phi" width="320" height="320">
-    <div class="greek">&#937;&#936;&#934;</div>
-    <h2>OMEGA PSI PHI</h2>
-    <div class="tagline">&ldquo;Friendship is Essential to the Soul&rdquo;</div>
-    <div class="climb">Lifting as we climb</div>
-    <div class="cta-row">
-      <a class="btn" href="interest.html#interest-form">Join Omega</a>
-      <a class="btn ghost" href="history.html">Learn Our Story</a>
-    </div>
-  </section>
-
-  <section class="slideshow-sec" id="slideshow" aria-label="Omega highlights slideshow">
-    <div class="slideshow" id="opp-slides">
-
-      <div class="slide active" style="--slide-a:#2a1245;--slide-b:#150826">
-        <div class="slide-glyph">&#937;&#936;&#934;</div>
-        <div class="slide-inner">
-          <div class="slide-kicker">November 17</div>
-          <h3 class="slide-title">Omega Turns 115!</h3>
-          <p class="slide-text">Founders Day is here. In 1911, three students and their teacher started something special at Howard University - and the D9Legacy chapter is celebrating with cake and a history quiz.</p>
-          <a class="btn slide-btn" href="history.html">Read the Story</a>
-        </div>
-      </div>
-
-      <div class="slide" style="--slide-a:#3a1a5e;--slide-b:#1c0b32">
-        <div class="slide-glyph">&#9733;</div>
-        <div class="slide-inner">
-          <div class="slide-kicker">November 16 - 22</div>
-          <h3 class="slide-title">Achievement Week</h3>
-          <p class="slide-text">A whole week of celebrating big brains and big hearts. The D9Legacy chapter is honoring students who keep climbing - and helping others climb too.</p>
-          <a class="btn slide-btn" href="news.html">See the Events</a>
-        </div>
-      </div>
-
-      <div class="slide" style="--slide-a:#2a1245;--slide-b:#0f0620">
-        <div class="slide-glyph">&#9998;</div>
-        <div class="slide-inner">
-          <div class="slide-kicker">College Scholarship Contest</div>
-          <h3 class="slide-title">Win Up to $2,000</h3>
-          <p class="slide-text">High school seniors: write a 700-750 word essay for the International Essay Contest and you could win college money. Sharpen those pencils!</p>
-          <a class="btn slide-btn" href="scholarship.html">How to Enter</a>
-        </div>
-      </div>
-
-      <div class="slide" style="--slide-a:#33155a;--slide-b:#150826">
-        <div class="slide-glyph">&#128081;</div>
-        <div class="slide-inner">
-          <div class="slide-kicker">Love &bull; Cooper &bull; Coleman &bull; Just</div>
-          <h3 class="slide-title">Meet the Four Founders</h3>
-          <p class="slide-text">Three students and their professor dreamed up Omega on a Friday night in 1911. Get to know the four men who started it all.</p>
-          <a class="btn slide-btn" href="founders.html">Meet Them</a>
-        </div>
-      </div>
-
-      <div class="slide" style="--slide-a:#2a1245;--slide-b:#190a2e">
-        <div class="slide-glyph">&#11088;</div>
-        <div class="slide-inner">
-          <div class="slide-kicker">From Langston Hughes to MJ</div>
-          <h3 class="slide-title">Famous Ques</h3>
-          <p class="slide-text">Poets, astronauts, doctors and basketball legends - Omega men have done amazing things for over a century. See who wore the purple and gold.</p>
-          <a class="btn slide-btn" href="famous.html">See the Legends</a>
-        </div>
-      </div>
-
-      <button class="slide-arrow prev" type="button" aria-label="Previous slide">&#8249;</button>
-      <button class="slide-arrow next" type="button" aria-label="Next slide">&#8250;</button>
-      <div class="slide-dots" role="tablist" aria-label="Choose slide"></div>
-    </div>
-  </section>
-
-  <section id="spotlight">
-    <div class="sec-title">
-      <div class="over">Omega Spotlight</div>
-      <h3>This Week in Omega</h3>
-      <div class="rule"></div>
-    </div>
-    <div class="spotlight">
-      <img class="crestimg" src="crest.png" alt="The official crest of Omega Psi Phi" width="200" height="200">
-      <div>
-        <h4>Founders Day Is Almost Here</h4>
-        <p>On November 17, Omega Psi Phi turns 115 years old! Every year, Omegas everywhere celebrate the night in 1911 when three students and their teacher started something special at Howard University. This year the D9Legacy chapter is celebrating with cake, a history quiz, and a brand new crest on this very website.</p>
-        <div class="who">- The D9Legacy Chapter</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="discover">
-    <div class="sec-title">
-      <div class="over">Discover Omega</div>
-      <h3>What We Stand For</h3>
-      <div class="rule"></div>
-    </div>
-    <div class="cards">
-      <div class="card" data-word="MANHOOD">
-        <h4>Our Motto</h4>
-        <p class="big">&ldquo;Friendship is Essential to the Soul&rdquo;</p>
-        <p style="margin-top:10px">The name Omega Psi Phi comes from a Greek phrase that means exactly that. Friends first, always.</p>
-      </div>
-      <div class="card" data-word="SCHOLARSHIP">
-        <h4>Manhood</h4>
-        <p>Growing into someone strong, kind and true. Keep your word and stand up tall.</p>
-      </div>
-      <div class="card" data-word="PERSEVERANCE">
-        <h4>Scholarship</h4>
-        <p>Keep reading, keep learning. Brains are something to be proud of around here.</p>
-      </div>
-      <div class="card" data-word="UPLIFT">
-        <h4>Perseverance &amp; Uplift</h4>
-        <p>Never quit when it gets hard - and bring somebody up with you when you climb.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="history">
-    <div class="sec-title">
-      <div class="over">The History of Omega</div>
-      <h3>How It All Began</h3>
-      <div class="rule"></div>
-    </div>
-    <div class="history">
-      <p>On the evening of <strong>November 17, 1911</strong>, inside the Science Building at <strong>Howard University</strong> in Washington, D.C., three students and their teacher started something special. Omega Psi Phi became the very first fraternity founded at a historically Black college - and brothers have been lifting as they climb ever since.</p>
-      <div class="founders">
-        <div class="founder"><div class="n">Edgar A. Love</div><div class="r">Founder</div></div>
-        <div class="founder"><div class="n">Oscar J. Cooper</div><div class="r">Founder</div></div>
-        <div class="founder"><div class="n">Frank Coleman</div><div class="r">Founder</div></div>
-        <div class="founder"><div class="n">Ernest E. Just</div><div class="r">Faculty Adviser</div></div>
-      </div>
-      <div class="cta-row">
-        <a class="btn ghost" href="history.html">The Full Story</a>
-        <a class="btn ghost" href="founders.html">Meet the Founders</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="programs">
-    <div class="sec-title">
-      <div class="over">Mandated Programs</div>
-      <h3>Omega at Work</h3>
-      <div class="rule"></div>
-    </div>
-    <div class="cards">
-      <div class="card" data-word="MANHOOD">
-        <h4>Achievement Week</h4>
-        <p>Every November we celebrate people who lift their communities - with a big essay contest for students.</p>
-      </div>
-      <div class="card" data-word="SCHOLARSHIP">
-        <h4>Talent Hunt</h4>
-        <p>Young singers, dancers, musicians and actors get a stage, a cheer squad, and even scholarships.</p>
-      </div>
-      <div class="card" data-word="PERSEVERANCE">
-        <h4>Scholarship</h4>
-        <p>Good grades open doors. Omega helps students pay for school and keeps them aiming high.</p>
-      </div>
-    </div>
-    <div class="cta-row">
-      <a class="btn ghost" href="programs.html">See Every Program</a>
-    </div>
-  </section>
-
-  <section id="news">
-    <div class="sec-title">
-      <div class="over">News &amp; Events</div>
-      <h3>All Omega, All the Time</h3>
-      <div class="rule"></div>
-    </div>
-    <div class="news-grid">
-      <div class="news">
-        <div class="date">November 15, 2026</div>
-        <h4>New Crest Unveiled on the Chapter Website</h4>
-        <p>The official Omega Psi Phi crest is now flying at the top of every page. The real shield, hand-picked by the owner himself.</p>
-        <a class="more" href="news.html">Read More</a>
-      </div>
-      <div class="news">
-        <div class="date">November 17, 2026</div>
-        <h4>Founders Day: Omega Turns 115</h4>
-        <p>Join the celebration of the night in 1911 when it all began at Howard University. Cake included.</p>
-        <a class="more" href="news.html">Read More</a>
-      </div>
-      <div class="news">
-        <div class="date">November 2026</div>
-        <h4>Achievement Week Essay Contest Opens</h4>
-        <p>Students, sharpen your pencils. This year's question: what does &ldquo;lifting as we climb&rdquo; mean to you?</p>
-        <a class="more" href="news.html">Read More</a>
-      </div>
-    </div>
-    <div class="cta-row">
-      <a class="btn ghost" href="news.html">All News &amp; Events</a>
-    </div>
-  </section>
-
-  <section id="explore">
-    <div class="sec-title">
-      <div class="over">Everything Omega</div>
-      <h3>Explore the Whole Site</h3>
-      <div class="rule"></div>
-    </div>
-    <div class="cards">
-      <div class="card" data-word="UPLIFT">
-        <h4>About Omega</h4>
-        <p>The motto, the four Cardinal Principles, and quick facts every Que fan should know.</p>
-        <p class="mini"><a href="about.html" style="color:var(--gold-bright)">Read on</a></p>
-      </div>
-      <div class="card" data-word="MANHOOD">
-        <h4>Leadership</h4>
-        <p>Meet the Supreme Council - the 24 elected brothers who steer the whole fraternity.</p>
-        <p class="mini"><a href="leadership.html" style="color:var(--gold-bright)">Meet them</a></p>
-      </div>
-      <div class="card" data-word="SCHOLARSHIP">
-        <h4>Join Omega</h4>
-        <p>How college students really become Ques - and how kids can start the journey now.</p>
-        <p class="mini"><a href="membership.html" style="color:var(--gold-bright)">See the path</a></p>
-      </div>
-      <div class="card" data-word="PERSEVERANCE">
-        <h4>Scholarship</h4>
-        <p>Real money for students: the $2,000 essay contest, Talent Hunt and more.</p>
-        <p class="mini"><a href="scholarship.html" style="color:var(--gold-bright)">Win it</a></p>
-      </div>
-      <div class="card" data-word="UPLIFT">
-        <h4>FAQ</h4>
-        <p>What&rsquo;s a Que? What are the colors? Can kids join? Every answer, plain and simple.</p>
-        <p class="mini"><a href="faq.html" style="color:var(--gold-bright)">Get answers</a></p>
-      </div>
-      <div class="card" data-word="MANHOOD">
-        <h4>Policies &amp; Contact</h4>
-        <p>The rule book (zero hazing, ever) and how to reach both headquarters and our chapter.</p>
-        <p class="mini"><a href="policies.html" style="color:var(--gold-bright)">Policies</a> &bull; <a href="contact.html" style="color:var(--gold-bright)">Contact</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section id="owner">
-    <div class="sec-title">
-      <div class="over">From Our Leader</div>
-      <h3>A Word From the Owner</h3>
-      <div class="rule"></div>
-    </div>
-    <div class="owner">
-      <p>Hi, I&rsquo;m Josh - I founded the whole D9Legacy universe, and the Omegas stand for everything I love: friendship, learning, never giving up, and helping people rise. If that sounds like you, then you might just be an Omega too. Take the quiz, and maybe I&rsquo;ll see your name on an acceptance letter soon.</p>
-      <p style="margin-bottom:0">See you at the top. We climb together.</p>
-      <div class="sig">Josh</div>
-      <div class="role">Founder of D9Legacy</div>
-    </div>
-  </section>
-
-  <section class="join" id="join">
-    <div class="sec-title">
-      <div class="over">Join Omega</div>
-      <h3>Think You Have What It Takes?</h3>
-      <div class="rule"></div>
-    </div>
-    <p>Every Omega starts somewhere. Take the D9Legacy quiz, answer a few questions, and your score will be pending while the owner reads your application himself.</p>
-    <div class="cta-row">
-      <a class="btn" href="interest.html#interest-form">Take the Quiz</a>
-      <a class="btn ghost" href="login.html">Member Login</a>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-title">
-      <div class="over">All Omega, All the Time</div>
-      <h3>Our Cardinal Principles</h3>
-      <div class="rule"></div>
-    </div>
-    <div class="principles">
-      <span>Manhood</span><span>Scholarship</span><span>Perseverance</span><span>Uplift</span>
-    </div>
-  </section>
-
-  <section class="rulebook-sec" id="interest-rules">
-    <div class="sec-title">
-      <div class="over">Before You Ask to Join</div>
-      <h3>The Interest Rule Book</h3>
-      <div class="rule"></div>
-    </div>
-    <div class="rb-doc">
-      <hr class="rb-hr double">
-      <div class="rb-doc-org">D9Legacy Omega Chapter &bull; Omega Psi Phi Fraternity, Inc.</div>
-      <h4 class="rb-doc-title">The Interest Rule Book</h4>
-      <div class="rb-doc-sub">Official Rules for the Completion and Submission of the Interest Sheet</div>
-      <hr class="rb-hr">
-      <p class="rb-preamble">Guidelines for the completion and submission of the <i>Interest Sheet</i> are specified below. An applicant for membership in the D9Legacy Omega Chapter is not voted upon; however, each applicant must meet every rule in this book. This rule book is issued by order of the Chapter Owner, under <b>Josh</b>, the founder of D9Legacy. <b class="rb-em">The Owner reads every sheet personally.</b></p>
-      <ol class="rb-clauses">
-        <li><b>One sheet per person.</b> Each applicant shall complete and submit only one <i>Interest Sheet</i>, written by the applicant. Sheets sent by friends on an applicant&rsquo;s behalf, or many sheets from one person, are set aside - they only make a pile.</li>
-        <li><b>Tell the truth.</b> The applicant gives real answers only. The Owner reads every single sheet, and made-up answers are easy to spot. <b class="rb-em">Falsification of any information on the Interest Sheet ends the application at once.</b></li>
-        <li><b>Be kind, always.</b> Mean words, teasing, or leaving people out - on a sheet, at school, or anywhere - ends an application right there. Omegas lift people up.</li>
-        <li><b>Use a real first name and grade.</b> Every sheet carries the applicant&rsquo;s real first name and grade. The chapter cannot write a letter to a mystery person.</li>
-        <li><b>Phone numbers.</b> An applicant shares a phone number only in fourth (4th) grade or higher, and only the applicant&rsquo;s own - never a friend&rsquo;s, and never a grown-up&rsquo;s without asking first.</li>
-        <li><b>Omegas are helpers.</b> On the sheet, each applicant names one way of having helped somebody - at school, at home, or anywhere. Uplift starts small.</li>
-        <li><b>Keep up schoolwork.</b> Scholarship is one of Omega&rsquo;s cardinal principles. An applicant keeps up with class and brings a best effort to school first.</li>
-        <li><b>Be patient after sending.</b> Every sheet goes to &ldquo;pending&rdquo; while the Owner reads it. Reading takes time - pending means a sheet is being taken seriously.</li>
-        <li><b>No begging for a letter.</b> Letters come after review, never before. Asking over and over does not move an applicant up the list.</li>
-        <li><b>A &ldquo;not yet&rdquo; is not a &ldquo;never.&rdquo;</b> If a letter says try again, the applicant fixes what it asks and sends a new sheet when ready.</li>
-        <li><b>Keep chapter things in the chapter.</b> What is shared in the chapter inbox stays with the chapter. That is how brotherhood works.</li>
-        <li><b>Remember what every sheet and letter says: With Jesus Christ.</b> Treat people like it matters, because it does.</li>
-      </ol>
-      <p class="rb-close">Follow these rules, send your sheet, and you are officially interested. The rest is up to your answers - and a little perseverance.</p>
-      <div class="rb-issue">
-        <div class="rb-issue-by">Issued under Josh, Founder of D9Legacy</div>
-        <div class="rb-issue-name">By Order of the Chapter Owner</div>
-        <div class="rb-issue-title">Owner, D9Legacy Omega Chapter</div>
-        <div class="rb-issue-date">Approved this 17th day of November, 2026</div>
-      </div>
-      <div class="rb-doc-foot">
-        <span>D9Legacy Interest Rule Book Manual - Revised November 2026</span>
-        <span>Page 1 of 1</span>
-      </div>
-    </div>
-    <div class="cta-row">
-      <a class="btn" href="interest.html#interest-form">Send Your Interest Sheet</a>
-      <a class="btn ghost" href="membership.html">How Membership Works</a>
-    </div>
-  </section>
-
-  <div class="faith">&#10013; With Jesus Christ &#10013;</div>
-
-  <footer>
-    <div class="f1">Omega Psi Phi &bull; Founded 1911</div>
-    <div class="f2">A chapter of the <a href="https://d9legacy.github.io/">D9Legacy</a> universe &bull; Est. by Josh in 2026</div>
-    <div class="sitemap">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="history.html">History</a>
-      <a href="founders.html">Founders</a>
-      <a href="programs.html">Programs</a>
-      <a href="leadership.html">Leadership</a>
-      <a href="famous.html">Famous Ques</a>
-      <a href="chapters.html">Chapters</a>
-      <a href="scholarship.html">Scholarship</a>
-      <a href="news.html">News</a>
-      <a href="faq.html">FAQ</a>
-      <a href="policies.html">Policies</a>
-      <a href="membership.html">Membership Info</a>
-      <a href="interest.html">Interest</a>
-      <a href="join.html">Join Omega</a>
-      <a href="contact.html">Contact</a>
-    </div>
-  </footer>
-
-</div>
-
-<script>
-(function(){
-  var box = document.getElementById('opp-slides');
-  if(!box) return;
-  var slides = box.querySelectorAll('.slide');
-  var dotsBox = box.querySelector('.slide-dots');
-  var i = 0, timer = null, DELAY = 5000;
-  slides.forEach(function(_, n){
-    var d = document.createElement('button');
-    d.type = 'button'; d.className = 'dot'; d.setAttribute('aria-label','Go to slide ' + (n+1));
-    d.addEventListener('click', function(){ go(n); restart(); });
-    dotsBox.appendChild(d);
-  });
-  var dots = dotsBox.querySelectorAll('.dot');
-  function paint(){
-    slides.forEach(function(s,n){ s.classList.toggle('active', n===i); });
-    dots.forEach(function(d,n){ d.classList.toggle('active', n===i); });
-  }
-  function go(n){ i = (n + slides.length) % slides.length; paint(); }
-  function next(){ go(i+1); }
-  function restart(){ clearInterval(timer); timer = setInterval(next, DELAY); }
-  box.querySelector('.slide-arrow.next').addEventListener('click', function(){ next(); restart(); });
-  box.querySelector('.slide-arrow.prev').addEventListener('click', function(){ go(i-1); restart(); });
-  box.addEventListener('mouseenter', function(){ clearInterval(timer); });
-  box.addEventListener('mouseleave', restart);
-  var startX = null;
-  box.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, {passive:true});
-  box.addEventListener('touchend', function(e){
-    if(startX === null) return;
-    var dx = e.changedTouches[0].clientX - startX;
-    if(Math.abs(dx) > 40){ dx < 0 ? next() : go(i-1); restart(); }
-    startX = null;
-  }, {passive:true});
-  paint(); restart();
-})();
-</script>
 </body>
 </html>
