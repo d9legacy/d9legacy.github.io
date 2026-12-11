@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request Inbox | D9Legacy</title>
+<link rel="icon" type="image/jpeg" href="/hq/crest.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#07130c; --night2:#0c2417;
+  --emerald:#1f5c3d; --emerald-bright:#3f9d63;
+  --gold:#dcc07a; --gold-deep:#b8963f;
+  --ivory:#f6f0e2; --cream:#fbf7ec; --ink:#22302a; --muted:#9db3a4;
+  --line:rgba(220,192,122,.3);
+  --bad:#c05b5b; --good:#4fae72;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(900px 500px at 85% -5%,rgba(63,157,99,.16),transparent),var(--night);color:var(--ivory);font-family:'Jost',sans-serif;font-weight:300;min-height:100vh;letter-spacing:.02em}
+a{color:var(--gold)}
+header{display:flex;align-items:center;gap:14px;padding:20px 5vw;border-bottom:1px solid rgba(220,192,122,.18)}
+header img{width:48px;height:48px;border-radius:10px;filter:drop-shadow(0 0 10px rgba(220,192,122,.5))}
+header .brand{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:.18em;font-size:1rem}
+header .brand small{display:block;font-family:'Jost',sans-serif;font-weight:400;font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-top:3px}
+header .sp{flex:1}
+header a.hlink{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+header a.hlink:hover{color:var(--gold)}
+main{max-width:980px;margin:0 auto;padding:34px 4vw 70px}
+.eyebrow{font-size:.72rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:10px}
+h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(1.9rem,5vw,3rem);line-height:1.08}
+.wjc{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:10px}
+.lede{color:var(--muted);font-size:.95rem;margin-top:12px;max-width:640px;line-height:1.6}
+.card{background:rgba(246,240,226,.045);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,3vw,30px);margin-top:22px}
+.card.paper{background:var(--cream);color:var(--ink);border:0}
+h2{font-family:'Playfair Display',serif;font-size:1.45rem;margin-bottom:6px}
+h3{font-family:'Playfair Display',serif;font-size:1.1rem}
+.mut{color:var(--muted);font-size:.88rem;line-height:1.55}
+.paper .mut{color:#6d6250}
+/* summary */
+.summary{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
+.sum{flex:1 1 130px;background:rgba(246,240,226,.045);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:center}
+.sum b{display:block;font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--gold)}
+.sum span{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+/* badges */
+.badge{display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:5px 14px;border-radius:999px;border:1px solid}
+.b-wait{color:var(--gold);border-color:var(--gold)}
+.b-acc{color:var(--good);border-color:var(--good)}
+.b-dec{color:var(--bad);border-color:var(--bad)}
+/* request rows */
+.req{border-top:1px solid rgba(220,192,122,.16);padding:18px 0}
+.req:first-of-type{border-top:0}
+.reqhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.reqhead img{width:46px;height:46px;object-fit:contain;flex:none}
+.reqhead .t{flex:1;min-width:180px}
+.reqhead .t b{font-family:'Playfair Display',serif;font-size:1.06rem;font-weight:700;display:block}
+.reqhead .t span{font-size:.78rem;color:var(--muted)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+button.btn,.btnlike{font:inherit;font-weight:600;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;padding:10px 20px;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ivory)}
+button.btn:hover{background:rgba(220,192,122,.12)}
+button.btn.solid{background:linear-gradient(100deg,var(--emerald-bright),var(--gold));color:#12251a;border:0}
+button.btn.acc.on{background:var(--good);border-color:var(--good);color:#0c2417}
+button.btn.dec.on{background:var(--bad);border-color:var(--bad);color:#fff}
+details.answers{margin-top:12px}
+details.answers summary{cursor:pointer;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);list-style:none}
+details.answers summary::before{content:"▸ "}
+details.answers[open] summary::before{content:"▾ "}
+.qa{margin-top:12px;background:var(--cream);color:var(--ink);border-radius:10px;padding:18px 20px;column-gap:34px}
+.qa .q{padding:7px 0;border-bottom:1px solid #e8dfc8;font-size:.92rem;line-height:1.5;break-inside:avoid}
+.qa .q:last-child{border-bottom:0}
+.qa .q b{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#8a7a55;font-weight:600;margin-bottom:2px}
+.qa .q.check b{display:inline;color:#2c5c40}
+.qa .q.check{font-weight:500;color:#2c5c40}
+/* login */
+.loginwrap{max-width:460px;margin:26px auto 0}
+.tabs{display:flex;gap:8px;margin:18px 0 4px}
+.tabs button{flex:1;font:inherit;font-weight:600;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;padding:11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:linear-gradient(100deg,var(--emerald-bright),var(--gold));color:#12251a;border:0}
+label.lab{display:block;margin:14px 0 4px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500}
+input,select{width:100%;font:inherit;font-size:1rem;color:var(--ivory);background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:8px;padding:11px 13px;outline:0}
+input:focus,select:focus{border-color:var(--emerald-bright)}
+select option{color:#12251a}
+.err{color:var(--bad);font-size:.85rem;margin-top:10px;min-height:1.2em}
+.tiny{font-size:.74rem;color:var(--muted);margin-top:12px;line-height:1.5}
+.logout{margin-top:26px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline}
+.logout:hover{color:var(--gold)}
+.secttl{margin-top:34px;font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold)}
+footer{padding:24px 5vw;text-align:center;font-size:.7rem;letter-spacing:.16em;color:var(--muted);border-top:1px solid rgba(220,192,122,.14)}
+@media print{body{background:#fff;color:#000}.btnrow,.logout,header a.hlink{display:none}.card,.qa{background:#fff;color:#000;border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<header>
+  <img src="/hq/crest.jpg" alt="D9Legacy crest">
+  <div class="brand">D9LEGACY<small>Request Inbox</small></div>
+  <div class="sp"></div>
+  <a class="hlink" href="/hq/">Back to HQ</a>
+</header>
+<main id="root"></main>
+<footer>D9Legacy &middot; With Jesus Christ &middot; Started in 1906. Est. by Josh in 2026. &middot; Fan-made, not an official organization website.</footer>
+<script>
+"use strict";
+const D9_INBOX_DATA = {"orgs": [{"slug": "aka", "name": "Alpha Kappa Alpha", "greek": "ΑΚΑ", "chapter": "Alpha Rho", "ownerCode": "PinkPearl1908", "extraOwners": [], "hasOwnerSheet": false}, {"slug": "dst", "name": "Delta Sigma Theta", "greek": "ΔΣΘ", "chapter": "Gamma Phi", "ownerCode": "DeltaTorch1913", "extraOwners": [], "hasOwnerSheet": false}, {"slug": "alpha", "name": "Alpha Phi Alpha", "greek": "ΑΦΑ", "chapter": "Theta Kappa", "ownerCode": "AlphaGold1906", "extraOwners": [{"name": "Josh", "password": "JoshAlpha1906"}], "hasOwnerSheet": true}, {"slug": "kappa", "name": "Kappa Alpha Psi", "greek": "ΚΑΨ", "chapter": "Mu Omega", "ownerCode": "CrimsonCane1911", "extraOwners": [], "hasOwnerSheet": false}, {"slug": "omega", "name": "Omega Psi Phi", "greek": "ΩΨΦ", "chapter": "Pi Beta", "ownerCode": "PurpleQue1911", "extraOwners": [], "hasOwnerSheet": false}, {"slug": "pbs", "name": "Phi Beta Sigma", "greek": "ΦΒΣ", "chapter": "Lambda Xi", "ownerCode": "BlueSigma1914", "extraOwners": [], "hasOwnerSheet": false}, {"slug": "sigma", "name": "Sigma Gamma Rho", "greek": "ΣΓΡ", "chapter": "Nu Delta", "ownerCode": "RoyalPoodle1922", "extraOwners": [], "hasOwnerSheet": false}, {"slug": "zeta", "name": "Zeta Phi Beta", "greek": "ΖΦΒ", "chapter": "Tau Gamma", "ownerCode": "PearlCrown1920", "extraOwners": [], "hasOwnerSheet": true}, {"slug": "iota", "name": "Iota Phi Theta", "greek": "ΙΦΘ", "chapter": "Chi Alpha", "ownerCode": "SilverCentaur1963", "extraOwners": [], "hasOwnerSheet": false}], "labels": {"aka": {"interest": [["f1", "Full name"], ["f2", "Nickname (what people call you)"], ["f3", "Grade"], ["f4", "Age"], ["f5", "Birthday (month and day)"], ["f6", "Favorite color"], ["f7", "Best way to reach you (phone or iCloud, 4th grade and up)"], ["f8", "Favorite subject in school"], ["f9", "Favorite hobby"], ["f10", "Favorite food"], ["f11", "Favorite song or singer"], ["f12", "Favorite book or movie"], ["f13", "How long have you known about AKA"], ["f14", "Which AKA color is your favorite"], ["f15", "Tell us three things that make you, you."], ["f16", "Describe your best friend and what makes you a good friend."], ["f45", "Anything else you love to do that we left out?"], ["f46", "Why should we consider you for membership?"], ["f47", "What can you bring to the chapter?"], ["f48", "What does sisterhood mean to you?"], ["f49", "What are your goals for this year and the next?"], ["f50", "How did you hear about us?"], ["f51", "What does the Divine Nine mean to you?"], ["f52", "Which organization inspires you most, and why?"], ["f53", "What does leadership mean to you?"], ["f54", "How would you represent Alpha Kappa Alpha in a positive way at school and online?"], ["f55", "Name one founder of Alpha Kappa Alpha and tell us what you learned about her."], ["f56", "The pink and green stand for something. Tell us what they mean to you."], ["f57", "Tell us about a time you helped someone without being asked."], ["f58", "What would you do if a sister was having a hard day?"], ["f63", "Date submitted"], ["f64", "Applicant signature (type your full name)"], ["f65", "Organization representative signature"], ["f66", "Representative title"], ["f17", "Community service"], ["f18", "Leadership"], ["f19", "Volunteering"], ["f20", "Mentoring younger kids"], ["f21", "Fundraising"], ["f22", "Cleaning up the neighborhood"], ["f23", "Reading to little kids"], ["f24", "Collecting food and clothes"], ["f25", "Planning events"], ["f26", "Speaking in front of people"], ["f27", "Black history"], ["f28", "Women who changed the world"], ["f29", "Poetry and writing"], ["f30", "Art and design"], ["f31", "Music and dance"], ["f32", "Debate and public speaking"], ["f33", "Science and math"], ["f34", "Fashion and style"], ["f35", "Photography and video"], ["f36", "Learning about the Divine Nine"], ["f37", "Events and programs"], ["f38", "Team activities"], ["f39", "Sports"], ["f40", "Game nights"], ["f41", "Group chats and keeping in touch"], ["f42", "Sisterhood bonding"], ["f43", "Pink and green days"], ["f44", "Working on websites"], ["f59", "I read the Rule Book."], ["f60", "I will treat every sister with respect."], ["f61", "I answered every question honestly."], ["f62", "I understand sending this sheet does not guarantee membership."]]}, "alpha": {"interest": [["f1", "Full name"], ["f2", "Nickname (what people call you)"], ["f3", "Grade"], ["f4", "Age"], ["f5", "Birthday (month and day)"], ["f6", "Favorite color"], ["f7", "Best way to reach you (phone or iCloud, 4th grade and up)"], ["f8", "Favorite subject in school"], ["f9", "Favorite hobby"], ["f10", "Favorite food"], ["f11", "Favorite song or singer"], ["f12", "Favorite book or movie"], ["f13", "How long have you known about Alpha Phi Alpha"], ["f14", "Which chapter color is your favorite"], ["f15", "Tell us three things that make you, you."], ["f16", "Describe your best friend and what makes you a good friend."], ["f45", "Anything else you love to do that we left out?"], ["f46", "Why should we consider you for membership?"], ["f47", "What can you bring to the chapter?"], ["f48", "What does brotherhood mean to you?"], ["f49", "What are your goals for this year and the next?"], ["f50", "How did you hear about us?"], ["f51", "What does the Divine Nine mean to you?"], ["f52", "Which organization inspires you most, and why?"], ["f53", "What does leadership mean to you?"], ["f54", "How would you represent Alpha Phi Alpha in a positive way at school and online?"], ["f55", "Name one of the Seven Jewels and tell us what you learned about him. and tell us what you learned about her."], ["f56", "The black and old gold stand for something. Tell us what they mean to you."], ["f57", "Tell us about a time you helped someone without being asked."], ["f58", "What would you do if a brother was having a hard day?"], ["f63", "Date submitted"], ["f64", "Applicant signature (type your full name)"], ["f65", "Organization representative signature"], ["f66", "Representative title"], ["f17", "Community service"], ["f18", "Leadership"], ["f19", "Volunteering"], ["f20", "Mentoring younger kids"], ["f21", "Fundraising"], ["f22", "Cleaning up the neighborhood"], ["f23", "Reading to little kids"], ["f24", "Collecting food and clothes"], ["f25", "Planning events"], ["f26", "Speaking in front of people"], ["f27", "Black history"], ["f28", "Men who changed the world"], ["f29", "Poetry and writing"], ["f30", "Art and design"], ["f31", "Music and dance"], ["f32", "Debate and public speaking"], ["f33", "Science and math"], ["f34", "Fashion and style"], ["f35", "Photography and video"], ["f36", "Learning about the Divine Nine"], ["f37", "Events and programs"], ["f38", "Team activities"], ["f39", "Sports"], ["f40", "Game nights"], ["f41", "Group chats and keeping in touch"], ["f42", "Brotherhood bonding"], ["f43", "Black and gold days"], ["f44", "Working on websites"], ["f59", "I read the Rule Book."], ["f60", "I will treat every brother with respect."], ["f61", "I answered every question honestly."], ["f62", "I understand sending this sheet does not guarantee membership."]], "owner": [["o1", "Full name"], ["o2", "Nickname (what people call you)"], ["o3", "Grade"], ["o4", "Age"], ["o5", "Birthday (month and day)"], ["o6", "Favorite color"], ["o7", "Best way to reach you (phone or iCloud, 4th grade and up)"], ["o8", "Favorite subject in school"], ["o9", "Favorite hobby"], ["o10", "Favorite food"], ["o11", "Favorite song or singer"], ["o12", "Favorite book or movie"], ["o13", "How long have you known about Alpha Phi Alpha"], ["o14", "Which Alpha color is your favorite"], ["o15", "Tell us three things that make you, you."], ["o16", "Describe your best friend and what makes you a good friend."], ["o37", "Anything else you would do as owner that we left out?"], ["o38", "Why do you want to be the owner of the Theta Kappa Chapter?"], ["o39", "What would you do in your first week as owner?"], ["o40", "What would you do as owner to grow the chapter in a good way?"], ["o41", "What are your goals for the chapter this year and the next?"], ["o42", "How did you hear about the owner seat?"], ["o43", "What does leadership mean to you?"], ["o44", "How would you treat every member, including the quiet ones and the new ones?"], ["o45", "What would you do if two members were arguing or being mean to each other?"], ["o46", "What would you do if a member broke a rule in the Rule Book?"], ["o47", "Tell us about a time you led a group or helped others work together."], ["o48", "What would you do if a member was having a hard day?"], ["o49", "Name one founder of Alpha Phi Alpha and tell us what you learned about him."], ["o50", "The black and old gold stand for something. Tell us what they mean to you."], ["o51", "What does &ldquo;Building a Tradition, Not Resting Upon One&rdquo; mean to you?"], ["o52", "Name three things on the DENIED list and say why each one is on it."], ["o53", "Why is it important that an owner reads and follows the Rule Book?"], ["o54", "How would you represent Alpha Phi Alpha in a positive way at school and online?"], ["o61", "Date submitted"], ["o62", "Applicant signature (type your full name)"], ["o63", "Reviewer signature"], ["o64", "Date reviewed"], ["o17", "Welcoming new members"], ["o18", "Reading and choosing interest sheets"], ["o19", "Planning meetings"], ["o20", "Planning events and programs"], ["o21", "Keeping the chapter page up to date"], ["o22", "Making fair decisions"], ["o23", "Solving problems between members"], ["o24", "Keeping the Rule Book"], ["o25", "Signing acceptance letters"], ["o26", "Leading the welcome event"], ["o27", "Community service"], ["o28", "Mentoring younger kids"], ["o29", "Fundraising"], ["o30", "Black history"], ["o31", "Learning about the Divine Nine"], ["o32", "Speaking in front of people"], ["o33", "Poetry and writing"], ["o34", "Photography and video"], ["o35", "Sports and game nights"], ["o36", "Working on websites"], ["o55", "I read the Rule Book and the DENIED list."], ["o56", "I will treat every member with respect."], ["o57", "I answered every question honestly."], ["o58", "I wrote this sheet myself, with no AI."], ["o59", "I will lead by example as owner."], ["o60", "I understand sending this sheet does not guarantee the owner seat."]]}, "dst": {"interest": [["f1", "Full legal name"], ["f2", "Nickname (what people call you)"], ["f3", "Grade"], ["f4", "Age"], ["f5", "Date of birth (month and day)"], ["f6", "Favorite color"], ["f7", "Best way to reach you (phone or iCloud, 4th grade and up)"], ["f8", "Favorite subject in school"], ["f9", "Favorite hobby"], ["f10", "Favorite food"], ["f11", "Favorite song or singer"], ["f12", "Favorite book or movie"], ["f13", "How long have you known about Delta Sigma Theta"], ["f14", "Which Delta color is your favorite"], ["f67", "How are your grades looking? (the real Delta asks about this)"], ["f15", "Tell us three things that make you, you."], ["f16", "Describe your best friend and what makes you a good friend."], ["f73", "Which of the five would you love to help with most, and why?"], ["f45", "Anything else you love to do that we left out?"], ["f46", "Why should the chapter consider you for membership?"], ["f47", "What can you bring to the Gamma Phi Chapter?"], ["f48", "What does sisterhood mean to you?"], ["f49", "What are your goals for this year and the next?"], ["f50", "How did you hear about us?"], ["f74", "The real Delta Sigma Theta asks every applicant about her public service. What have you done to help your school or neighborhood?"], ["f75", "The real Delta asks for letters of recommendation from people who are not family. Name one teacher or grown-up (not family) who would recommend you, and tell us what they would say."], ["f51", "What does the Divine Nine mean to you?"], ["f52", "Which organization inspires you most, and why?"], ["f53", "What does leadership mean to you?"], ["f54", "How would you represent Delta Sigma Theta in a positive way at school and online?"], ["f55", "Name one founder of Delta Sigma Theta and tell us what you learned about her."], ["f56", "The crimson and cream stand for something. Tell us what they mean to you."], ["f57", "Tell us about a time you helped someone without being asked."], ["f58", "What would you do if a sister was having a hard day?"], ["f76", "Delta Sigma Theta was founded on January 13, 1913, at Howard University by 22 college women. What do you think made them so brave?"], ["f63", "Date submitted"], ["f64", "Applicant signature (type your full name)"], ["f65", "Organization representative signature"], ["f66", "Representative title"], ["o1", "Date received"], ["o2", "Reviewed by"], ["o3", "Decision"], ["o4", "Officer initials"], ["f17", "Community service"], ["f18", "Leadership"], ["f19", "Volunteering"], ["f20", "Mentoring younger kids"], ["f21", "Fundraising"], ["f22", "Cleaning up the neighborhood"], ["f23", "Reading to little kids"], ["f24", "Collecting food and clothes"], ["f25", "Planning events"], ["f26", "Speaking in front of people"], ["f27", "Black history"], ["f28", "Women who changed the world"], ["f29", "Poetry and writing"], ["f30", "Art and design"], ["f31", "Music and dance"], ["f32", "Debate and public speaking"], ["f33", "Science and math"], ["f34", "Fashion and style"], ["f35", "Photography and video"], ["f36", "Learning about the Divine Nine"], ["f37", "Events and programs"], ["f38", "Team activities"], ["f39", "Sports"], ["f40", "Game nights"], ["f41", "Group chats and keeping in touch"], ["f42", "Sisterhood bonding"], ["f43", "Crimson and cream days"], ["f44", "Working on websites"], ["f68", "Money smarts (Economic Development)"], ["f69", "School and learning (Educational Development)"], ["f70", "Helping people around the world (International Awareness)"], ["f71", "Healthy minds and bodies (Physical and Mental Health)"], ["f72", "Speaking up for what&rsquo;s right (Political Awareness)"], ["f59", "I read the Rule Book."], ["f60", "I will treat every sister with respect."], ["f61", "I answered every question honestly."], ["f62", "I understand submitting this form does not guarantee membership."], ["f77", "I visited the Gamma Phi chapter page. That was my RUSH."], ["f78", "I promise to keep serving my community."]]}, "iota": {"interest": [["f1", "Full name"], ["f2", "Nickname (what people call you)"], ["f3", "Grade"], ["f4", "Age"], ["f5", "Birthday (month and day)"], ["f6", "Favorite color"], ["f7", "Best way to reach you (phone or iCloud, 4th grade and up)"], ["f8", "Favorite subject in school"], ["f9", "Favorite hobby"], ["f10", "Favorite food"], ["f11", "Favorite song or singer"], ["f12", "Favorite book or movie"], ["f13", "How long have you known about Iota Phi Theta"], ["f14", "Which Iota color is your favorite"], ["f15", "Tell us three things that make you, you."], ["f16", "Describe your best friend and what makes you a good friend."], ["f45", "Anything else you love to do that we left out?"], ["f46", "Why should we consider you for membership?"], ["f47", "What can you bring to the chapter?"], ["f48", "What does brotherhood mean to you?"], ["f49", "What are your goals for this year and the next?"], ["f50", "How did you hear about us?"], ["f51", "What does the Divine Nine mean to you?"], ["f52", "Which organization inspires you most, and why?"], ["f53", "What does leadership mean to you?"], ["f54", "How would you represent Iota Phi Theta in a positive way at school and online?"], ["f55", "Name one founder of Iota Phi Theta and tell us what you learned about him."], ["f56", "The charcoal brown and gilded gold stand for something. Tell us what they mean to you."], ["f57", "Tell us about a time you helped someone without being asked."], ["f58", "What would you do if a brother was having a hard day?"], ["f63", "Date submitted"], ["f64", "Applicant signature (type your full name)"], ["f65", "Organization representative signature"], ["f66", "Representative title"], ["f17", "Community service"], ["f18", "Leadership"], ["f19", "Volunteering"], ["f20", "Mentoring younger kids"], ["f21", "Fundraising"], ["f22", "Cleaning up the neighborhood"], ["f23", "Reading to little kids"], ["f24", "Collecting food and clothes"], ["f25", "Planning events"], ["f26", "Speaking in front of people"], ["f27", "Black history"], ["f28", "Men who changed the world"], ["f29", "Poetry and writing"], ["f30", "Art and design"], ["f31", "Music and dance"], ["f32", "Debate and public speaking"], ["f33", "Science and math"], ["f34", "Fashion and style"], ["f35", "Photography and video"], ["f36", "Learning about the Divine Nine"], ["f37", "Events and programs"], ["f38", "Team activities"], ["f39", "Sports"], ["f40", "Game nights"], ["f41", "Group chats and keeping in touch"], ["f42", "Brotherhood bonding"], ["f43", "Charcoal Brown and Gilded Gold days"], ["f44", "Working on websites"], ["f59", "I read the Rule Book."], ["f60", "I will treat every brother with respect."], ["f61", "I answered every question honestly."], ["f62", "I understand sending this sheet does not guarantee membership."]]}, "kappa": {"interest": [["f1", "Full name"], ["f2", "Nickname (what people call you)"], ["f3", "Grade"], ["f4", "Age"], ["f5", "Birthday (month and day)"], ["f6", "Favorite color"], ["f7", "Best way to reach you (phone or iCloud, 4th grade and up)"], ["f8", "Favorite subject in school"], ["f9", "Favorite hobby"], ["f10", "Favorite food"], ["f11", "Favorite song or singer"], ["f12", "Favorite book or movie"], ["f13", "How long have you known about Kappa Alpha Psi"], ["f14", "Which chapter color is your favorite"], ["f15", "Tell us three things that make you, you."], ["f16", "Describe your best friend and what makes you a good friend."], ["f45", "Anything else you love to do that we left out?"], ["f46", "Why should we consider you for membership?"], ["f47", "What can you bring to the chapter?"], ["f48", "What does brotherhood mean to you?"], ["f49", "What are your goals for this year and the next?"], ["f50", "How did you hear about us?"], ["f51", "What does the Divine Nine mean to you?"], ["f52", "Which organization inspires you most, and why?"], ["f53", "What does leadership mean to you?"], ["f54", "How would you represent Kappa Alpha Psi in a positive way at school and online?"], ["f55", "Name one of the ten founders and tell us what you learned about him. and tell us what you learned about her."], ["f56", "The crimson and cream stand for something. Tell us what they mean to you."], ["f57", "Tell us about a time you helped someone without being asked."], ["f58", "What would you do if a brother was having a hard day?"], ["f63", "Date submitted"], ["f64", "Applicant signature (type your full name)"], ["f65", "Organization representative signature"], ["f66", "Representative title"], ["f17", "Community service"], ["f18", "Leadership"], ["f19", "Volunteering"], ["f20", "Mentoring younger kids"], ["f21", "Fundraising"], ["f22", "Cleaning up the neighborhood"], ["f23", "Reading to little kids"], ["f24", "Collecting food and clothes"], ["f25", "Planning events"], ["f26", "Speaking in front of people"], ["f27", "Black history"], ["f28", "Men who changed the world"], ["f29", "Poetry and writing"], ["f30", "Art and design"], ["f31", "Music and dance"], ["f32", "Debate and public speaking"], ["f33", "Science and math"], ["f34", "Fashion and style"], ["f35", "Photography and video"], ["f36", "Learning about the Divine Nine"], ["f37", "Events and programs"], ["f38", "Team activities"], ["f39", "Sports"], ["f40", "Game nights"], ["f41", "Group chats and keeping in touch"], ["f42", "Brotherhood bonding"], ["f43", "Crimson and cream days"], ["f44", "Working on websites"], ["f59", "I read the Rule Book."], ["f60", "I will treat every brother with respect."], ["f61", "I answered every question honestly."], ["f62", "I understand sending this sheet does not guarantee membership."]]}, "omega": {"interest": [["f1", "Full name"], ["f2", "Nickname (what people call you)"], ["f3", "Grade"], ["f4", "Age"], ["f5", "Birthday (month and day)"], ["f6", "Favorite color"], ["f7", "Best way to reach you (phone or iCloud, 4th grade and up)"], ["f8", "Favorite subject in school"], ["f9", "Favorite hobby"], ["f10", "Favorite food"], ["f11", "Favorite song or singer"], ["f12", "Favorite book or movie"], ["f13", "How long have you known about Omega Psi Phi"], ["f14", "Which Omega color is your favorite"], ["f15", "Tell us three things that make you, you."], ["f16", "Describe your best friend and what makes you a good friend."], ["f45", "Anything else you love to do that we left out?"], ["f46", "Why should we consider you for membership?"], ["f47", "What can you bring to the chapter?"], ["f48", "What does brotherhood mean to you?"], ["f49", "What are your goals for this year and the next?"], ["f50", "How did you hear about us?"], ["f51", "What does the Divine Nine mean to you?"], ["f52", "Which organization inspires you most, and why?"], ["f53", "What does leadership mean to you?"], ["f54", "How would you represent Omega Psi Phi in a positive way at school and online?"], ["f55", "Name one founder of Omega Psi Phi and tell us what you learned about him."], ["f56", "The royal purple and old gold stand for something. Tell us what they mean to you."], ["f57", "Tell us about a time you helped someone without being asked."], ["f58", "What would you do if a brother was having a hard day?"], ["f63", "Date submitted"], ["f64", "Applicant signature (type your full name)"], ["f65", "Organization representative signature"], ["f66", "Representative title"], ["f17", "Community service"], ["f18", "Leadership"], ["f19", "Volunteering"], ["f20", "Mentoring younger kids"], ["f21", "Fundraising"], ["f22", "Cleaning up the neighborhood"], ["f23", "Reading to little kids"], ["f24", "Collecting food and clothes"], ["f25", "Planning events"], ["f26", "Speaking in front of people"], ["f27", "Black history"], ["f28", "Men who changed the world"], ["f29", "Poetry and writing"], ["f30", "Art and design"], ["f31", "Music and dance"], ["f32", "Debate and public speaking"], ["f33", "Science and math"], ["f34", "Fashion and style"], ["f35", "Photography and video"], ["f36", "Learning about the Divine Nine"], ["f37", "Events and programs"], ["f38", "Team activities"], ["f39", "Sports"], ["f40", "Game nights"], ["f41", "Group chats and keeping in touch"], ["f42", "Brotherhood bonding"], ["f43", "Royal Purple and Old Gold days"], ["f44", "Working on websites"], ["f59", "I read the Rule Book."], ["f60", "I will treat every brother with respect."], ["f61", "I answered every question honestly."], ["f62", "I understand sending this sheet does not guarantee membership."]]}, "pbs": {"interest": [["f1", "Full name"], ["f2", "Nickname (what people call you)"], ["f3", "Grade"], ["f4", "Age"], ["f5", "Birthday (month and day)"], ["f6", "Favorite color"], ["f7", "Best way to reach you (phone or iCloud, 4th grade and up)"], ["f8", "Favorite subject in school"], ["f9", "Favorite hobby"], ["f10", "Favorite food"], ["f11", "Favorite song or singer"], ["f12", "Favorite book or movie"], ["f13", "How long have you known about Phi Beta Sigma"], ["f14", "Which Sigma color is your favorite"], ["f15", "Tell us three things that make you, you."], ["f16", "Describe your best friend and what makes you a good friend."], ["f45", "Anything else you love to do that we left out?"], ["f46", "Why should we consider you for membership?"], ["f47", "What can you bring to the chapter?"], ["f48", "What does brotherhood mean to you?"], ["f49", "What are your goals for this year and the next?"], ["f50", "How did you hear about us?"], ["f51", "What does the Divine Nine mean to you?"], ["f52", "Which organization inspires you most, and why?"], ["f53", "What does leadership mean to you?"], ["f54", "How would you represent Phi Beta Sigma in a positive way at school and online?"], ["f55", "Name one founder of Phi Beta Sigma and tell us what you learned about him."], ["f56", "The royal blue and pure white stand for something. Tell us what they mean to you."], ["f57", "Tell us about a time you helped someone without being asked."], ["f58", "What would you do if a brother was having a hard day?"], ["f63", "Date submitted"], ["f64", "Applicant signature (type your full name)"], ["f65", "Organization representative signature"], ["f66", "Representative title"], ["f17", "Community service"], ["f18", "Leadership"], ["f19", "Volunteering"], ["f20", "Mentoring younger kids"], ["f21", "Fundraising"], ["f22", "Cleaning up the neighborhood"], ["f23", "Reading to little kids"], ["f24", "Collecting food and clothes"], ["f25", "Planning events"], ["f26", "Speaking in front of people"], ["f27", "Black history"], ["f28", "Men who changed the world"], ["f29", "Poetry and writing"], ["f30", "Art and design"], ["f31", "Music and dance"], ["f32", "Debate and public speaking"], ["f33", "Science and math"], ["f34", "Fashion and style"], ["f35", "Photography and video"], ["f36", "Learning about the Divine Nine"], ["f37", "Events and programs"], ["f38", "Team activities"], ["f39", "Sports"], ["f40", "Game nights"], ["f41", "Group chats and keeping in touch"], ["f42", "Brotherhood bonding"], ["f43", "Royal Blue and Pure White days"], ["f44", "Working on websites"], ["f59", "I read the Rule Book."], ["f60", "I will treat every brother with respect."], ["f61", "I answered every question honestly."], ["f62", "I understand sending this sheet does not guarantee membership."]]}, "sigma": {"interest": [["f1", "Full name"], ["f2", "Nickname (what people call you)"], ["f3", "Grade"], ["f4", "Age"], ["f5", "Birthday (month and day)"], ["f6", "Favorite color"], ["f7", "Best way to reach you (phone or iCloud, 4th grade and up)"], ["f8", "Favorite subject in school"], ["f9", "Favorite hobby"], ["f10", "Favorite food"], ["f11", "Favorite song or singer"], ["f12", "Favorite book or movie"], ["f13", "How long have you known about Sigma Gamma Rho"], ["f14", "Which Sigma color is your favorite"], ["f15", "Tell us three things that make you, you."], ["f16", "Describe your best friend and what makes you a good friend."], ["f45", "Anything else you love to do that we left out?"], ["f46", "Why should we consider you for membership?"], ["f47", "What can you bring to the chapter?"], ["f48", "What does sisterhood mean to you?"], ["f49", "What are your goals for this year and the next?"], ["f50", "How did you hear about us?"], ["f51", "What does the Divine Nine mean to you?"], ["f52", "Which organization inspires you most, and why?"], ["f53", "What does leadership mean to you?"], ["f54", "How would you represent Sigma Gamma Rho in a positive way at school and online?"], ["f55", "Name one founder of Sigma Gamma Rho and tell us what you learned about her."], ["f56", "The royal blue and gold stand for something. Tell us what they mean to you."], ["f57", "Tell us about a time you helped someone without being asked."], ["f58", "What would you do if a sister was having a hard day?"], ["f63", "Date submitted"], ["f64", "Applicant signature (type your full name)"], ["f65", "Organization representative signature"], ["f66", "Representative title"], ["f17", "Community service"], ["f18", "Leadership"], ["f19", "Volunteering"], ["f20", "Mentoring younger kids"], ["f21", "Fundraising"], ["f22", "Cleaning up the neighborhood"], ["f23", "Reading to little kids"], ["f24", "Collecting food and clothes"], ["f25", "Planning events"], ["f26", "Speaking in front of people"], ["f27", "Black history"], ["f28", "Women who changed the world"], ["f29", "Poetry and writing"], ["f30", "Art and design"], ["f31", "Music and dance"], ["f32", "Debate and public speaking"], ["f33", "Science and math"], ["f34", "Fashion and style"], ["f35", "Photography and video"], ["f36", "Learning about the Divine Nine"], ["f37", "Events and programs"], ["f38", "Team activities"], ["f39", "Sports"], ["f40", "Game nights"], ["f41", "Group chats and keeping in touch"], ["f42", "Sisterhood bonding"], ["f43", "Blue and gold days"], ["f44", "Working on websites"], ["f59", "I read the Rule Book."], ["f60", "I will treat every sister with respect."], ["f61", "I answered every question honestly."], ["f62", "I understand sending this sheet does not guarantee membership."]]}, "zeta": {"interest": [["f1", "Full name"], ["f2", "Nickname (what people call you)"], ["f3", "Grade"], ["f4", "Age"], ["f5", "Birthday (month and day)"], ["f6", "Favorite color"], ["f7", "Best way to reach you (phone or iCloud, 4th grade and up)"], ["f8", "Favorite subject in school"], ["f9", "Favorite hobby"], ["f10", "Favorite food"], ["f11", "Favorite song or singer"], ["f12", "Favorite book or movie"], ["f13", "How long have you known about Zeta Phi Beta"], ["f14", "Which Zeta color is your favorite"], ["f15", "Tell us three things that make you, you."], ["f16", "Describe your best friend and what makes you a good friend."], ["f45", "Anything else you love to do that we left out?"], ["f46", "Why should we consider you for membership?"], ["f47", "What can you bring to the chapter?"], ["f48", "What does sisterhood mean to you?"], ["f49", "What are your goals for this year and the next?"], ["f50", "How did you hear about us?"], ["f51", "What does the Divine Nine mean to you?"], ["f52", "Which organization inspires you most, and why?"], ["f53", "What does leadership mean to you?"], ["f54", "How would you represent Zeta Phi Beta in a positive way at school and online?"], ["f55", "Name one founder of Zeta Phi Beta and tell us what you learned about her."], ["f56", "The royal blue and white stand for something. Tell us what they mean to you."], ["f57", "Tell us about a time you helped someone without being asked."], ["f58", "What would you do if a sister was having a hard day?"], ["f63", "Date submitted"], ["f64", "Applicant signature (type your full name)"], ["f65", "Organization representative signature"], ["f66", "Representative title"], ["f17", "Community service"], ["f18", "Leadership"], ["f19", "Volunteering"], ["f20", "Mentoring younger kids"], ["f21", "Fundraising"], ["f22", "Cleaning up the neighborhood"], ["f23", "Reading to little kids"], ["f24", "Collecting food and clothes"], ["f25", "Planning events"], ["f26", "Speaking in front of people"], ["f27", "Black history"], ["f28", "Women who changed the world"], ["f29", "Poetry and writing"], ["f30", "Art and design"], ["f31", "Music and dance"], ["f32", "Debate and public speaking"], ["f33", "Science and math"], ["f34", "Fashion and style"], ["f35", "Photography and video"], ["f36", "Learning about the Divine Nine"], ["f37", "Events and programs"], ["f38", "Team activities"], ["f39", "Sports"], ["f40", "Game nights"], ["f41", "Group chats and keeping in touch"], ["f42", "Sisterhood bonding"], ["f43", "Blue and white days"], ["f44", "Working on websites"], ["f59", "I read the Rule Book."], ["f60", "I will treat every sister with respect."], ["f61", "I answered every question honestly."], ["f62", "I understand sending this sheet does not guarantee membership."]], "owner": [["o1", "Full name"], ["o2", "Nickname (what people call you)"], ["o3", "Grade"], ["o4", "Age"], ["o5", "Birthday (month and day)"], ["o6", "Favorite color"], ["o7", "Best way to reach you (phone or iCloud, 4th grade and up)"], ["o8", "Favorite subject in school"], ["o9", "Favorite hobby"], ["o10", "Favorite food"], ["o11", "Favorite song or singer"], ["o12", "Favorite book or movie"], ["o13", "How long have you known about Zeta Phi Beta"], ["o14", "Which Zeta color is your favorite"], ["o15", "Tell us three things that make you, you."], ["o16", "Describe your best friend and what makes you a good friend."], ["o37", "Anything else you would do as owner that we left out?"], ["o38", "Why do you want to be the owner of the Tau Gamma Chapter?"], ["o39", "What would you do in your first week as owner?"], ["o40", "What would you do as owner to grow the chapter in a good way?"], ["o41", "What are your goals for the chapter this year and the next?"], ["o42", "How did you hear about the owner seat?"], ["o43", "What does leadership mean to you?"], ["o44", "How would you treat every member, including the quiet ones and the new ones?"], ["o45", "What would you do if two members were arguing or being mean to each other?"], ["o46", "What would you do if a member broke a rule in the Rule Book?"], ["o47", "Tell us about a time you led a group or helped others work together."], ["o48", "What would you do if a member was having a hard day?"], ["o49", "Name one of the Five Pearls of Zeta Phi Beta and tell us what you learned about her."], ["o50", "The royal blue and white stand for something. Tell us what they mean to you."], ["o51", "Pick one Zeta principle (Scholarship, Service, Sisterly Love or Finer Womanhood) and tell us how you would live it as owner."], ["o52", "Name three things on the DENIED list and say why each one is on it."], ["o53", "Why is it important that an owner reads and follows the Rule Book?"], ["o54", "How would you represent Zeta Phi Beta in a positive way at school and online?"], ["o61", "Date submitted"], ["o62", "Applicant signature (type your full name)"], ["o63", "Reviewer signature"], ["o64", "Date reviewed"], ["o17", "Welcoming new members"], ["o18", "Reading and choosing interest sheets"], ["o19", "Planning meetings"], ["o20", "Planning events and programs"], ["o21", "Keeping the chapter page up to date"], ["o22", "Making fair decisions"], ["o23", "Solving problems between members"], ["o24", "Keeping the Rule Book"], ["o25", "Signing acceptance letters"], ["o26", "Leading the welcome event"], ["o27", "Community service"], ["o28", "Mentoring younger kids"], ["o29", "Fundraising"], ["o30", "Black history"], ["o31", "Learning about the Divine Nine"], ["o32", "Speaking in front of people"], ["o33", "Poetry and writing"], ["o34", "Photography and video"], ["o35", "Sports and game nights"], ["o36", "Working on websites"], ["o55", "I read the Rule Book and the DENIED list."], ["o56", "I will treat every member with respect."], ["o57", "I answered every question honestly."], ["o58", "I wrote this sheet myself, with no AI."], ["o59", "I will lead by example as owner."], ["o60", "I understand sending this sheet does not guarantee the owner seat."]]}}};
+
+const SESSION_OWNER = "d9legacy:group-owner-session";
+const SESSION_HQ = "d9legacy:hq-session";
+const SESSION_MEMBER = "d9legacy:d9kids-session.v1";
+const DECISIONS_KEY = "d9legacy:inbox-decisions.v1";
+const LEGACY_LETTERS_KEY = "d9legacy:d9kids-letters.v1";
+const LEGACY_DECISIONS_KEY = "d9legacy:d9kids-decisions.v1";
+const FOUNDER_CODE = "D9Founder1906";
+const STAFF_CODE = "LegacyCrown2026";
+
+const root = document.getElementById("root");
+const byGreek = {};
+D9_INBOX_DATA.orgs.forEach(o => { byGreek[o.greek] = o; });
+
+function readJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return fallback;
+    const val = JSON.parse(raw);
+    return val === null ? fallback : val;
+  } catch (_) { return fallback; }
+}
+function readSess(key) {
+  try { return JSON.parse(sessionStorage.getItem(key) || "null"); }
+  catch (_) { return null; }
+}
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function fmtDate(iso) {
+  try { return new Date(iso).toLocaleString(); } catch (_) { return iso; }
+}
+function getDecisions() { return readJSON(DECISIONS_KEY, {}) || {}; }
+function setDecision(key, value) {
+  const d = getDecisions();
+  d[key] = value;
+  try { localStorage.setItem(DECISIONS_KEY, JSON.stringify(d)); } catch (_) {}
+}
+function decisionFor(key, legacyId) {
+  const d = getDecisions();
+  if (d[key]) return d[key];
+  if (legacyId) {
+    const old = readJSON(LEGACY_DECISIONS_KEY, {}) || {};
+    if (old[legacyId]) return old[legacyId];
+  }
+  return "waiting";
+}
+
+/* ---- request loading ---- */
+function loadSheet(slug, kind) {
+  const base = "d9legacy:" + slug + "_" + kind + "_v1";
+  // the sheets save under unprefixed keys like aka_interest_v1
+  const plain = slug + "_" + kind + "_v1";
+  const sent = localStorage.getItem(plain + "_sent") || localStorage.getItem(base + "_sent");
+  if (!sent) return null;
+  const answers = readJSON(plain, null) || readJSON(base, null) || {};
+  return { answers: answers, sent: sent };
+}
+function loadLegacyLetters(org) {
+  const letters = readJSON(LEGACY_LETTERS_KEY, []);
+  if (!Array.isArray(letters)) return [];
+  return letters.filter(l => typeof l.group === "string" && l.group.endsWith("(" + org.greek + ")"));
+}
+function applicantName(org, answers) {
+  const map = D9_INBOX_DATA.labels[org.slug] || {};
+  const list = map.interest || map.owner || [];
+  for (const [k, lab] of list) {
+    if (/full name|full legal name/i.test(lab) && typeof answers[k] === "string" && answers[k].trim()) return answers[k].trim();
+  }
+  for (const [k, lab] of list) {
+    if (/applicant signature/i.test(lab) && typeof answers[k] === "string" && answers[k].trim()) return answers[k].trim();
+  }
+  return "A kid";
+}
+
+/* ---- rendering helpers ---- */
+function badge(status) {
+  if (status === "accepted") return '<span class="badge b-acc">Accepted</span>';
+  if (status === "declined") return '<span class="badge b-dec">Declined</span>';
+  return '<span class="badge b-wait">Waiting</span>';
+}
+function answersHtml(org, kind, answers) {
+  const map = (D9_INBOX_DATA.labels[org.slug] || {})[kind] || [];
+  const parts = [];
+  let shown = 0;
+  for (const [k, lab] of map) {
+    const v = answers[k];
+    if (v === true) {
+      parts.push('<div class="q check">&#10003; ' + esc(lab) + "</div>");
+      shown++;
+    } else if (typeof v === "string" && v.trim() !== "") {
+      parts.push('<div class="q"><b>' + esc(lab) + "</b>" + esc(v.trim()) + "</div>");
+      shown++;
+    }
+  }
+  if (!shown) return '<p class="mut">The sheet was sent with nothing filled in.</p>';
+  return '<div class="qa">' + parts.join("") + "</div>";
+}
+function requestCard(opts) {
+  // opts: {key, legacyId, crest, title, sub, status, sentLabel, answersEl, canDecide}
+  const acc = opts.status === "accepted", dec = opts.status === "declined";
+  let html = '<div class="req"><div class="reqhead">';
+  if (opts.crest) html += '<img src="' + opts.crest + '" alt="">';
+  html += '<div class="t"><b>' + esc(opts.title) + "</b><span>" + esc(opts.sub) + "</span></div>";
+  html += badge(opts.status);
+  html += '<div class="btnrow">';
+  if (opts.canDecide) {
+    html += '<button class="btn acc' + (acc ? " on" : "") + '" data-decide="accepted" data-key="' + esc(opts.key) + '"' + (opts.legacyId ? ' data-legacy="' + esc(opts.legacyId) + '"' : "") + '>Accept</button>';
+    html += '<button class="btn dec' + (dec ? " on" : "") + '" data-decide="declined" data-key="' + esc(opts.key) + '"' + (opts.legacyId ? ' data-legacy="' + esc(opts.legacyId) + '"' : "") + '>Decline</button>';
+  }
+  html += "</div></div>";
+  if (opts.sentLabel) html += '<p class="mut" style="margin-top:6px">' + esc(opts.sentLabel) + "</p>";
+  if (opts.answersEl) html += '<details class="answers"><summary>Read the sheet</summary>' + opts.answersEl + "</details>";
+  html += "</div>";
+  return html;
+}
+
+/* ---- data assembly ---- */
+function chapterRequests(org) {
+  const reqs = [];
+  const sheet = loadSheet(org.slug, "interest");
+  if (sheet) {
+    const key = "interest:" + org.slug;
+    reqs.push({
+      key: key,
+      status: decisionFor(key),
+      title: applicantName(org, sheet.answers),
+      sub: org.name + " interest sheet · " + org.chapter + " Chapter",
+      crest: "/" + org.slug + "/crest.png",
+      sentLabel: "Sent " + fmtDate(sheet.sent),
+      answersEl: answersHtml(org, "interest", sheet.answers),
+      name: applicantName(org, sheet.answers)
+    });
+  }
+  loadLegacyLetters(org).forEach(l => {
+    const key = "letter:" + l.id;
+    reqs.push({
+      key: key,
+      legacyId: l.id,
+      status: decisionFor(key, l.id),
+      title: (l.name || "A kid") + " (old form letter)",
+      sub: org.name + " letter · quiz " + (l.score == null ? "?" : l.score) + "/" + (l.total == null ? "?" : l.total),
+      crest: "/" + org.slug + "/crest.png",
+      sentLabel: (l.grade ? "Grade: " + l.grade + " · " : "") + (l.date || ""),
+      answersEl: '<div class="qa">' +
+        (l.why ? '<div class="q"><b>Why they want to join</b>' + esc(l.why) + "</div>" : "") +
+        (l.bring ? '<div class="q"><b>What they bring</b>' + esc(l.bring) + "</div>" : "") +
+        (l.contact ? '<div class="q"><b>Text at</b>' + esc(l.contact) + "</div>" : "") +
+        (l.promise ? '<div class="q"><b>Promise</b>' + esc(l.promise) + "</div>" : "") +
+        "</div>",
+      name: l.name || ""
+    });
+  });
+  return reqs;
+}
+function ownerApplications() {
+  const reqs = [];
+  D9_INBOX_DATA.orgs.forEach(org => {
+    if (!org.hasOwnerSheet) return;
+    const sheet = loadSheet(org.slug, "owner_interest");
+    if (!sheet) return;
+    const key = "owner:" + org.slug;
+    const map = (D9_INBOX_DATA.labels[org.slug] || {}).owner || [];
+    let who = "A kid";
+    for (const [k, lab] of map) {
+      if (/full name/i.test(lab) && typeof sheet.answers[k] === "string" && sheet.answers[k].trim()) { who = sheet.answers[k].trim(); break; }
+    }
+    reqs.push({
+      key: key,
+      status: decisionFor(key),
+      title: who + " wants to run " + org.name,
+      sub: "Owner application · " + org.chapter + " Chapter",
+      crest: "/" + org.slug + "/crest.png",
+      sentLabel: "Sent " + fmtDate(sheet.sent),
+      answersEl: answersHtml(org, "owner", sheet.answers)
+    });
+  });
+  return reqs;
+}
+
+/* ---- views ---- */
+function renderShell(inner) {
+  root.innerHTML = inner;
+}
+function summaryBar(allReqs) {
+  const w = allReqs.filter(r => r.status === "waiting").length;
+  const a = allReqs.filter(r => r.status === "accepted").length;
+  const d = allReqs.filter(r => r.status === "declined").length;
+  return '<div class="summary">' +
+    '<div class="sum"><b>' + w + '</b><span>Waiting</span></div>' +
+    '<div class="sum"><b>' + a + '</b><span>Accepted</span></div>' +
+    '<div class="sum"><b>' + d + '</b><span>Declined</span></div></div>';
+}
+
+function renderInbox(viewer) {
+  // viewer: {kind:'founder'|'staff'|'owner', name, org?}
+  const isOwner = viewer.kind === "owner";
+  const orgs = isOwner ? [viewer.org] : D9_INBOX_DATA.orgs;
+  const canDecide = viewer.kind === "founder" || isOwner;
+  let allReqs = [];
+  const perOrg = orgs.map(org => {
+    const reqs = chapterRequests(org);
+    if (isOwner || viewer.kind === "founder" || viewer.kind === "staff") {
+      reqs.forEach(r => { r.canDecide = canDecide; });
+    }
+    allReqs = allReqs.concat(reqs);
+    return { org: org, reqs: reqs };
+  });
+  const ownerApps = isOwner ? [] : ownerApplications().map(r => { r.canDecide = canDecide; return r; });
+  allReqs = allReqs.concat(ownerApps);
+
+  let html = '<div class="eyebrow">' + (isOwner ? esc(viewer.org.name) + " · Owner" : viewer.kind === "founder" ? "Founder office" : "HQ front desk") + "</div>";
+  html += "<h1>" + (isOwner ? "Chapter inbox" : "All the requests") + "</h1>";
+  html += '<div class="wjc">With Jesus Christ</div>';
+  html += '<p class="lede">Welcome, ' + esc(viewer.name) + ". " +
+    (isOwner
+      ? "These are the interest sheets and letters sent to your chapter on this device. Read each one, then accept or decline."
+      : "Every interest sheet, owner application and letter sent on this device lands here. Read each one, then accept or decline.") +
+    "</p>";
+  html += summaryBar(allReqs);
+
+  if (ownerApps.length) {
+    html += '<div class="secttl">Owner applications</div><div class="card">';
+    html += ownerApps.map(r => requestCard(r)).join("");
+    html += "</div>";
+  }
+
+  perOrg.forEach(({org, reqs}) => {
+    if (isOwner) {
+      html += '<div class="secttl">' + esc(org.name) + " · " + esc(org.chapter) + " Chapter</div>";
+    } else {
+      html += '<div class="secttl">' + esc(org.name) + ' <span style="font-family:Jost;font-size:.8rem;color:var(--muted)">' + esc(org.greek) + " · " + esc(org.chapter) + "</span></div>";
+    }
+    if (!reqs.length) {
+      html += '<div class="card"><p class="mut">No requests yet for this chapter. When a kid fills out the interest sheet on this device and presses send, it shows up here.</p></div>';
+    } else {
+      html += '<div class="card">' + reqs.map(r => requestCard(r)).join("") + "</div>";
+    }
+  });
+
+  if (!allReqs.length) {
+    html += '<div class="card"><p class="mut">The inbox is empty for now. Requests sent from the interest sheets on this device will appear here.</p></div>';
+  }
+
+  html += '<p class="tiny">This pretend mailbox lives on this device only. Letters do not travel between phones, tablets or computers.</p>';
+  html += '<button class="logout" id="d9-inbox-logout">Log out of the inbox</button>';
+  renderShell(html);
+  wire(viewer);
+}
+
+function renderMember(member) {
+  const name = (member.name || "").trim().toLowerCase();
+  const mine = [];
+  const apps = ownerApplications();
+  D9_INBOX_DATA.orgs.forEach(org => {
+    chapterRequests(org).forEach(r => {
+      if (name && r.name && r.name.trim().toLowerCase() === name) mine.push({org: org, req: r});
+    });
+  });
+  apps.forEach(r => {
+    if (name && r.title.toLowerCase().indexOf(name) === 0) mine.push({org: null, req: r});
+  });
+  let html = '<div class="eyebrow">Member</div><h1>Your letters</h1><div class="wjc">With Jesus Christ</div>';
+  html += '<p class="lede">Hi ' + esc(member.name) + "! This is where your interest sheets and letters show up, with the owner's decision.</p>";
+  if (!mine.length) {
+    html += '<div class="card"><p class="mut">No letters from you on this device yet. Fill out a chapter&rsquo;s interest sheet and press send, then check back here.</p></div>';
+  } else {
+    html += '<div class="card">' + mine.map(({org, req}) =>
+      '<div class="req"><div class="reqhead">' + (org ? '<img src="/' + org.slug + '/crest.png" alt="">' : '') + '<div class="t"><b>' + esc(org ? org.name : 'Owner application') + "</b><span>" + esc(org ? org.chapter + " Chapter" : req.sub) + "</span></div>" + badge(req.status) + "</div>" +
+      '<p class="mut" style="margin-top:6px">' + (req.status === "accepted" ? "Congratulations! The owner accepted your letter. Watch for the welcome event." : req.status === "declined" ? "The owner did not pick this letter. You can fix your sheet and send it again." : "The owner has not decided yet. Check back soon.") + "</p></div>"
+    ).join("") + "</div>";
+  }
+  html += '<p class="tiny">This pretend mailbox lives on this device only.</p>';
+  html += '<button class="logout" id="d9-inbox-logout">Log out</button>';
+  renderShell(html);
+  wire({kind: "member"});
+}
+
+function renderLogin() {
+  const orgOptions = D9_INBOX_DATA.orgs.map(o => '<option value="' + o.slug + '">' + esc(o.name) + " (" + esc(o.greek) + ")</option>").join("");
+  let html = '<div class="eyebrow">D9Legacy</div><h1>Request inbox</h1><div class="wjc">With Jesus Christ</div>';
+  html += '<p class="lede">Time to accept some letters! This is the mail room for every interest sheet, owner application and letter sent on this device.</p>';
+  html += '<div class="card loginwrap"><h2>Owner login</h2><p class="mut">Chapter owners see their own chapter&rsquo;s mail. The founder and HQ staff see all of it.</p>';
+  html += '<div class="tabs"><button type="button" id="tab-owner" aria-pressed="true">Chapter owner</button><button type="button" id="tab-hq" aria-pressed="false">Founder / HQ staff</button></div>';
+  html += '<form id="d9-inbox-login"><div id="owner-fields"><label class="lab" for="f-org">Chapter</label><select id="f-org">' + orgOptions + '</select></div>';
+  html += '<label class="lab" for="f-name">Your name</label><input id="f-name" type="text" autocomplete="off" maxlength="40">';
+  html += '<label class="lab" for="f-code" id="code-label">Chapter owner code</label><input id="f-code" type="password" autocomplete="off">';
+  html += '<div class="err" id="f-err"></div>';
+  html += '<button class="btn solid" type="submit" style="width:100%">Open the inbox</button></form>';
+  html += '<p class="tiny">Pretend login, not real security. Use only your D9Legacy codes. Requests are saved on this device only.</p></div>';
+  html += '<p class="tiny" style="text-align:center"><a href="/hq/">Back to D9Legacy HQ</a></p>';
+  renderShell(html);
+
+  let mode = "owner";
+  const tabOwner = document.getElementById("tab-owner");
+  const tabHq = document.getElementById("tab-hq");
+  const codeLabel = document.getElementById("code-label");
+  function setMode(m) {
+    mode = m;
+    tabOwner.setAttribute("aria-pressed", String(m === "owner"));
+    tabHq.setAttribute("aria-pressed", String(m === "hq"));
+    document.getElementById("owner-fields").style.display = m === "owner" ? "block" : "none";
+    codeLabel.textContent = m === "owner" ? "Chapter owner code" : "Founder or staff code";
+    document.getElementById("f-err").textContent = "";
+  }
+  tabOwner.onclick = () => setMode("owner");
+  tabHq.onclick = () => setMode("hq");
+
+  document.getElementById("d9-inbox-login").onsubmit = function (e) {
+    e.preventDefault();
+    const err = document.getElementById("f-err");
+    const name = document.getElementById("f-name").value.trim();
+    const code = document.getElementById("f-code").value.trim();
+    try {
+      if (mode === "owner") {
+        const slug = document.getElementById("f-org").value;
+        const org = D9_INBOX_DATA.orgs.find(o => o.slug === slug);
+        let display = name || "Owner";
+        let ok = code === org.ownerCode;
+        (org.extraOwners || []).forEach(x => { if (code === x.password) { ok = true; if (!name) display = x.name; } });
+        if (!ok) { err.textContent = "That is not the owner code for " + org.name + ". Ask Josh for the right one."; return; }
+        sessionStorage.setItem(SESSION_OWNER, JSON.stringify({org: org.greek, name: display}));
+        renderInbox({kind: "owner", name: display, org: org});
+      } else {
+        if (code !== FOUNDER_CODE && code !== STAFF_CODE) { err.textContent = "That is not the founder or staff code. Ask Josh for the right one."; return; }
+        const role = code === FOUNDER_CODE ? "founder" : "staff";
+        const display = name || (role === "founder" ? "Founder" : "HQ Staff");
+        sessionStorage.setItem(SESSION_HQ, JSON.stringify({role: role, name: display}));
+        renderInbox({kind: role, name: display});
+      }
+    } catch (_) { err.textContent = "This browser could not save your login. Allow site storage and try again."; }
+  };
+}
+
+function wire(viewer) {
+  root.querySelectorAll("[data-decide]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setDecision(btn.dataset.key, btn.dataset.decide);
+      if (btn.dataset.legacy) {
+        try {
+          const old = readJSON(LEGACY_DECISIONS_KEY, {}) || {};
+          old[btn.dataset.legacy] = btn.dataset.decide;
+          localStorage.setItem(LEGACY_DECISIONS_KEY, JSON.stringify(old));
+        } catch (_) {}
+      }
+      renderInbox(viewer);
+    });
+  });
+  const lo = document.getElementById("d9-inbox-logout");
+  if (lo) lo.addEventListener("click", () => {
+    if (viewer.kind === "owner") sessionStorage.removeItem(SESSION_OWNER);
+    else if (viewer.kind === "member") { try { localStorage.removeItem(SESSION_MEMBER); } catch (_) {} }
+    else sessionStorage.removeItem(SESSION_HQ);
+    renderLogin();
+  });
+}
+
+/* ---- entry ---- */
+(function start() {
+  const hq = readSess(SESSION_HQ);
+  if (hq && (hq.role === "founder" || hq.role === "staff")) {
+    renderInbox({kind: hq.role, name: hq.name || (hq.role === "founder" ? "Founder" : "HQ Staff")});
+    return;
+  }
+  const owner = readSess(SESSION_OWNER);
+  if (owner && byGreek[owner.org]) {
+    renderInbox({kind: "owner", name: owner.name || "Owner", org: byGreek[owner.org]});
+    return;
+  }
+  const member = readJSON(SESSION_MEMBER, null);
+  if (member && member.role === "member") {
+    renderMember(member);
+    return;
+  }
+  // honor the old hash route: ?chapter=ΧΥΖ#/inbox
+  const m = /[?&]chapter=([^&]+)/.exec(location.search);
+  if (m) {
+    const greek = decodeURIComponent(m[1]);
+    if (byGreek[greek]) {
+      // preselect that chapter on the login form
+      renderLogin();
+      const sel = document.getElementById("f-org");
+      if (sel) sel.value = byGreek[greek].slug;
+      return;
+    }
+  }
+  renderLogin();
+})();
+</script>
+</body>
+</html>
