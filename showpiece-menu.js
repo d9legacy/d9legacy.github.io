@@ -7,8 +7,7 @@ const S={"aka":["aka","Alpha Kappa Alpha"],
 "kappa":["kappa","Kappa Alpha Psi"],
 "omega":["omega","Omega Psi Phi"],
 "pbs":["pbs","Phi Beta Sigma"],
-"iota":["iota","Iota Phi Theta"],
-"dsr":["dsr","Delta Sigma Rho"]};
+"iota":["iota","Iota Phi Theta"]};
 const key=location.pathname.split('/').filter(Boolean)[0];const o=S[key];if(!o)return;
 const [slug,name]=o;
 const go=()=>{
