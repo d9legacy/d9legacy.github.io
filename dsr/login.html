@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Delta Sigma Rho Sorority, Incorporated</title>
+<link rel="icon" type="image/jpeg" href="crest.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f3ead6;--paper:#f7f0e0;--emerald:#12472e;--emerald-deep:#0b3420;--pink:#c75c8a;--pink-soft:#e5a8c3;--muted:#6d7f6f;--line:rgba(18,71,46,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(1000px 600px at 50% -10%,rgba(199,92,138,.14),transparent 60%),linear-gradient(180deg,var(--paper),var(--cream));font-family:'Jost',sans-serif;color:#23382c;padding:40px 5vw}
+.card{width:min(420px,92vw);background:var(--paper);border:2px solid var(--emerald);border-radius:14px;box-shadow:0 0 0 6px var(--cream),0 0 0 8px rgba(18,71,46,.3),0 24px 60px rgba(35,56,44,.25);padding:44px 36px;text-align:center}
+.card img{width:110px;border-radius:8px;border:1px solid var(--line);margin-bottom:18px}
+h1{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--emerald)}
+.sub{font-family:'Great Vibes',cursive;font-size:1.3rem;color:var(--pink);margin:4px 0 24px}
+label{display:block;text-align:left;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;font-family:'Jost',sans-serif;font-size:1rem;color:#23382c}
+input:focus{outline:2px solid var(--pink-soft)}
+button{width:100%;margin-top:26px;padding:15px;border:0;border-radius:4px;background:var(--emerald);color:var(--paper);font-family:'Jost',sans-serif;font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;cursor:pointer}
+.back{display:inline-block;margin-top:18px;color:var(--muted);font-size:.8rem;letter-spacing:.15em;text-decoration:none}
+.err{color:#a33;font-size:.85rem;margin-top:14px;display:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="crest.jpg" alt="Delta Sigma Rho crest">
+  <h1>Delta Sigma Rho</h1>
+  <p class="sub">Sisterhood &middot; Scholarship &middot; Service</p>
+  <form id="f">
+    <label for="u">Name</label>
+    <input id="u" type="text" autocomplete="off" placeholder="Your name">
+    <label for="p">Member or Owner Code</label>
+    <input id="p" type="password" placeholder="Your code">
+    <button type="submit">Enter</button>
+  </form>
+  <p class="err" id="e">That code is not right. Try again.</p>
+  <a class="back" href="/dsr/">&larr; Back to Delta Sigma Rho</a>
+</div>
+<script>
+document.getElementById('f').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var u=document.getElementById('u').value.trim();
+  var p=document.getElementById('p').value.trim();
+  if(!u||!p){document.getElementById('e').style.display='block';return;}
+  sessionStorage.setItem('dsr_name',u);
+  location.href='welcome.html';
+});
+</script>
+</body>
+</html>

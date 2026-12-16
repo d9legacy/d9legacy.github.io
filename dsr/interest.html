@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Membership Interest — Delta Sigma Rho Sorority, Incorporated</title>
+<link rel="icon" type="image/jpeg" href="crest.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f3ead6;--paper:#f7f0e0;--emerald:#12472e;--emerald-deep:#0b3420;--pink:#c75c8a;--pink-soft:#e5a8c3;--muted:#6d7f6f;--line:rgba(18,71,46,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:linear-gradient(180deg,var(--paper),var(--cream));font-family:'Jost',sans-serif;color:#23382c;padding:60px 5vw}
+.sheet{max-width:680px;margin:0 auto;background:var(--paper);border:2px solid var(--emerald);border-radius:14px;box-shadow:0 0 0 6px var(--cream),0 0 0 8px rgba(18,71,46,.3),0 24px 60px rgba(35,56,44,.25);padding:50px 6vw}
+.head{text-align:center;margin-bottom:30px}
+.head img{width:100px;border-radius:8px;border:1px solid var(--line);margin-bottom:14px}
+h1{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--emerald)}
+.sub{font-family:'Great Vibes',cursive;font-size:1.4rem;color:var(--pink);margin-top:4px}
+.rule{height:2px;background:linear-gradient(90deg,transparent,var(--pink),transparent);margin:26px 0}
+h2{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--emerald);margin:26px 0 10px;letter-spacing:.06em}
+p.note{color:var(--muted);font-size:.95rem;line-height:1.7}
+label{display:block;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+input[type=text],textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;font-family:'Jost',sans-serif;font-size:1rem;color:#23382c}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--pink-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.chip{padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-size:.9rem}
+.chip.on{background:var(--emerald);color:var(--paper);border-color:var(--emerald-deep)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:.95rem;color:#23382c}
+.check input{margin-top:3px}
+button{width:100%;margin-top:30px;padding:16px;border:0;border-radius:4px;background:var(--emerald);color:var(--paper);font-family:'Jost',sans-serif;font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:.82rem;cursor:pointer}
+.back{display:block;text-align:center;margin-top:22px;color:var(--muted);font-size:.8rem;letter-spacing:.15em;text-decoration:none}
+.done{display:none;text-align:center;padding:30px 0}
+.done h2{font-size:1.6rem}
+.denied{font-size:.9rem;color:#7a3b3b;background:rgba(199,92,138,.08);border:1px dashed var(--pink);border-radius:8px;padding:14px 16px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="head">
+    <img src="crest.jpg" alt="Delta Sigma Rho crest">
+    <h1>Membership Interest Form</h1>
+    <p class="sub">Delta Sigma Rho Sorority, Incorporated</p>
+  </div>
+  <div class="rule"></div>
+
+  <form id="f">
+    <h2>Part A &middot; About You</h2>
+    <label for="name">Full Name</label>
+    <input id="name" type="text" autocomplete="off">
+    <label>Grade</label>
+    <div class="chips" id="grades">
+      <span class="chip">4th</span><span class="chip">5th</span><span class="chip">6th</span>
+      <span class="chip">7th</span><span class="chip">8th</span><span class="chip">9th</span>
+      <span class="chip">10th</span><span class="chip">11th</span><span class="chip">12th</span>
+    </div>
+
+    <h2>Part B &middot; Why Delta Sigma Rho?</h2>
+    <label for="why">Why do you want to be a sister of Delta Sigma Rho?</label>
+    <textarea id="why"></textarea>
+    <label for="bring">What can you bring to the sisterhood?</label>
+    <textarea id="bring"></textarea>
+    <label for="mean">What do Sisterhood, Scholarship and Service mean to you?</label>
+    <textarea id="mean"></textarea>
+
+    <h2>Part C &middot; The Sister's Promise</h2>
+    <div class="denied"><strong>Automatic denial</strong> for: lying on this form, being mean to get in, pledging or hazing of any kind, already belonging to another sorority on this site, or using AI to write your answers.</div>
+    <label class="check"><input type="checkbox" id="c1"> <span>I promise to be kind, honest and myself.</span></label>
+    <label class="check"><input type="checkbox" id="c2"> <span>I promise to live Sisterhood, Scholarship and Service.</span></label>
+    <label class="check"><input type="checkbox" id="c3"> <span>I wrote every answer myself.</span></label>
+
+    <button type="submit">Submit My Interest</button>
+  </form>
+
+  <div class="done" id="done">
+    <h2>Interest received.</h2>
+    <p class="note">The chapter will read it soon. Keep shining, sister.</p>
+    <p class="note" style="margin-top:10px;font-style:italic">With Jesus Christ</p>
+  </div>
+
+  <a class="back" href="/dsr/">&larr; Back to Delta Sigma Rho</a>
+</div>
+<script>
+document.querySelectorAll('#grades .chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('#grades .chip').forEach(function(x){x.classList.remove('on');});
+    c.classList.add('on');
+  });
+});
+document.getElementById('f').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var data={name:document.getElementById('name').value.trim(),
+    grade:(document.querySelector('#grades .chip.on')||{}).textContent||'',
+    why:document.getElementById('why').value.trim(),
+    bring:document.getElementById('bring').value.trim(),
+    mean:document.getElementById('mean').value.trim(),
+    promises:[c1.checked,c2.checked,c3.checked],at:new Date().toISOString()};
+  var all=JSON.parse(localStorage.getItem('dsr_interest')||'[]');
+  all.push(data);
+  localStorage.setItem('dsr_interest',JSON.stringify(all));
+  document.getElementById('f').style.display='none';
+  document.getElementById('done').style.display='block';
+  window.scrollTo(0,0);
+});
+</script>
+</body>
+</html>

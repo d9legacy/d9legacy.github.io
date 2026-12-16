@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delta Sigma Rho Sorority, Incorporated — D9Legacy</title>
+<link rel="icon" type="image/jpeg" href="crest.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../showpiece-menu.css?v=1">
+<script src="../showpiece-menu.js?v=4" defer></script>
+<style>
+:root{
+  --cream:#f3ead6; --cream-deep:#e9dcc0; --paper:#f7f0e0;
+  --emerald:#12472e; --emerald-deep:#0b3420; --emerald-soft:#2c6b4a;
+  --pink:#c75c8a; --pink-soft:#e5a8c3;
+  --ink:#23382c; --muted:#6d7f6f;
+  --line:rgba(18,71,46,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Jost',sans-serif;font-weight:300;letter-spacing:.02em}
+nav#nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;background:rgba(247,240,224,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-brand img{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 2px var(--emerald)}
+.nav-brand span{font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;letter-spacing:.14em;color:var(--emerald)}
+.nav-links{display:flex;gap:34px}
+.nav-links a{color:var(--emerald-soft);text-decoration:none;font-size:.8rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(--emerald-deep)}
+@media(max-width:760px){.nav-links{display:none}}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 6vw 70px;background:radial-gradient(1000px 600px at 50% 0%,rgba(199,92,138,.12),transparent 60%),linear-gradient(180deg,var(--paper) 0%,var(--cream) 70%,var(--cream-deep) 100%)}
+.crest-frame{position:relative;width:min(360px,70vw);padding:14px;background:linear-gradient(160deg,#fdf8ec,#efe2c6);border:2px solid var(--emerald);border-radius:8px;box-shadow:0 0 0 6px var(--paper),0 0 0 8px rgba(18,71,46,.35),0 24px 60px rgba(35,56,44,.35);margin-bottom:40px}
+.crest-frame img{width:100%;display:block;border:1px solid rgba(18,71,46,.3)}
+.kicker{letter-spacing:.4em;text-transform:uppercase;font-size:.75rem;color:var(--pink);font-weight:500;margin-bottom:16px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,9vw,5.6rem);font-weight:900;line-height:1.02;color:var(--emerald)}
+.inc{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.1rem,2.6vw,1.6rem);color:var(--emerald-soft);margin-top:14px}
+.letters{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3.5vw,2.1rem);color:var(--pink);letter-spacing:.5em;margin:18px 0 10px}
+.motto{font-family:'Great Vibes',cursive;font-size:clamp(1.7rem,4vw,2.5rem);color:var(--emerald-deep)}
+.faith{font-size:.8rem;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+section{padding:90px 6vw;text-align:center}
+.sec-kick{letter-spacing:.4em;text-transform:uppercase;font-size:.72rem;color:var(--pink);font-weight:500;margin-bottom:14px}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);font-weight:700;margin-bottom:26px;color:var(--emerald)}
+h2 em{font-style:italic;color:var(--pink)}
+.lede{color:var(--muted);line-height:1.9;max-width:660px;margin:0 auto;font-size:1.05rem}
+.stats{background:linear-gradient(180deg,var(--emerald-deep),var(--emerald));border-top:3px double var(--pink-soft);border-bottom:3px double var(--pink-soft)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1000px;margin:0 auto;text-align:center}
+@media(max-width:760px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:36px}}
+.stat .num{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);font-weight:900;color:var(--pink-soft)}
+.stat .lab{margin-top:6px;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(247,240,224,.7)}
+.founders-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1080px;margin:0 auto}
+@media(max-width:1000px){.founders-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.founders-grid{grid-template-columns:repeat(2,1fr)}}
+.fcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px 14px;box-shadow:0 6px 18px rgba(35,56,44,.08);transition:transform .25s,box-shadow .25s}
+.fcard:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(35,56,44,.16)}
+.fcard .mono{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;background:var(--emerald);color:var(--pink-soft);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--pink-soft)}
+.fcard h3{font-family:'Playfair Display',serif;font-size:1.02rem;font-weight:700;color:var(--emerald);line-height:1.3}
+.fcard p{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--pink);margin-top:6px}
+.symbols-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1000px;margin:0 auto}
+@media(max-width:900px){.symbols-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.symbols-grid{grid-template-columns:1fr}}
+.sym{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:30px 20px;box-shadow:0 8px 24px rgba(35,56,44,.10)}
+.sym .ic{height:44px;display:flex;align-items:center;justify-content:center}
+.sym h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--emerald);margin:10px 0 6px}
+.sym p{color:var(--muted);font-size:.95rem;line-height:1.6}
+.join{background:radial-gradient(900px 500px at 50% 120%,rgba(199,92,138,.14),transparent 60%),var(--cream)}
+.join h2{font-size:clamp(2.2rem,6vw,3.4rem)}
+.btn{display:inline-block;margin-top:30px;padding:16px 44px;border-radius:4px;background:var(--emerald);color:var(--paper);text-decoration:none;font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;box-shadow:0 10px 26px rgba(18,71,46,.35);border:1px solid var(--emerald-deep)}
+footer{padding:40px 6vw;text-align:center;color:var(--muted);font-size:.8rem;letter-spacing:.15em;border-top:1px solid var(--line)}
+.divider{width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--pink),transparent);margin:0 auto 26px}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a class="nav-brand" href="#top"><img src="crest.jpg" alt="crest"><span>ΔΣΡ</span></a>
+  <div class="nav-links"><a href="#story">Story</a><a href="#founders">Founders</a><a href="#symbols">Symbols</a><a href="#join">Join</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="crest-frame"><img src="crest.jpg" alt="Delta Sigma Rho crest"></div>
+  <p class="kicker">A D9Legacy Original Sorority</p>
+  <h1>Delta Sigma Rho</h1>
+  <p class="inc">Sorority, Incorporated</p>
+  <p class="letters">Δ Σ Ρ</p>
+  <p class="motto">Sisterhood &middot; Scholarship &middot; Service</p>
+  <p class="faith">With Jesus Christ</p>
+</header>
+
+<section id="story">
+  <p class="sec-kick">Where it all began</p>
+  <h2>Our <em>Story</em></h2>
+  <div class="divider"></div>
+  <p class="lede">Since 1967, Delta Sigma Rho has stood on three simple words: Sisterhood, Scholarship, Service. Some legacies never fade, and this one is carried by every sister who wears the emerald and pink, pearls earned, roses grown, and a torch that never stops burning.</p>
+</section>
+
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat"><div class="num">1967</div><div class="lab">Founded</div></div>
+    <div class="stat"><div class="num">ΔΣΡ</div><div class="lab">The Letters</div></div>
+    <div class="stat"><div class="num">3</div><div class="lab">Colors</div></div>
+    <div class="stat"><div class="num">20</div><div class="lab">Founders</div></div>
+  </div>
+</section>
+
+<section id="founders">
+  <p class="sec-kick">The twenty who started it</p>
+  <h2>Our <em>Founders</em></h2>
+  <div class="divider"></div>
+  <p class="lede" style="margin-bottom:44px">In 1967, twenty women lit the torch of Delta Sigma Rho and passed it to every sister who came after them.</p>
+  <div class="founders-grid">
+    <div class="fcard"><div class="mono">CB</div><h3>Charlene Denise Brooks</h3><p>Founder</p></div>
+    <div class="fcard"><div class="mono">YW</div><h3>Yvonne Patrice Williams</h3><p>Founder</p></div>
+    <div class="fcard"><div class="mono">MC</div><h3>Maxine Delores Carter</h3><p>Founder</p></div>
+    <div class="fcard"><div class="mono">GH</div><h3>Gwendolyn Renee Hayes</h3><p>Founder</p></div>
+    <div class="fcard"><div class="mono">RJ</div><h3>Rosalind Monique James</h3><p>Founder</p></div>
+    <div class="fcard"><div class="mono">CE</div><h3>Claudette Marie Ellis</h3><p>Founder</p></div>
+    <div class="fcard"><div class="mono">CD</div><h3>Cynthia Lorraine Davis</h3><p>Founder</p></div>
+    <div class="fcard"><div class="mono">PM</div><h3>Paulette Elaine Morris</h3><p>Founder</p></div>
+    <div class="fcard"><div class="mono">MB</div><h3>Marilyn Joyce Bennett</h3><p>Founder</p></div>
+    <div class="fcard"><div class="mono">SC</div><h3>Sandra Yvette Coleman</h3><p>Founder</p></div>
+    <div class="fcard"><div class="mono">DJ</div><h3>Deborah Annette Jackson</h3><p>Founder</p></div>
+    <div class="fcard"><div class="mono">VF</div><h3>Valerie Jeanette Foster</h3><p>Founder</p></div>
+    <div class="fcard"><div class="mono">JT</div><h3>Jacqueline Faye Thomas</h3><p>Founder</p></div>
+    <div class="fcard"><div class="mono">CP</div><h3>Cheryl Antoinette Price</h3><p>Founder</p></div>
+    <div class="fcard"><div class="mono">AG</div><h3>Anita Rochelle Green</h3><p>Founder</p></div>
+    <div class="fcard"><div class="mono">BH</div><h3>Brenda Camille Harris</h3><p>Founder</p></div>
+    <div class="fcard"><div class="mono">DK</div><h3>Darlene Michelle King</h3><p>Founder</p></div>
+    <div class="fcard"><div class="mono">PW</div><h3>Patricia Nadine Wright</h3><p>Founder</p></div>
+    <div class="fcard"><div class="mono">GL</div><h3>Gloria Estelle Lewis</h3><p>Founder</p></div>
+    <div class="fcard"><div class="mono">DM</div><h3>Denise Arlene Mitchell</h3><p>Founder</p></div>
+  </div>
+</section>
+
+<section id="symbols">
+  <p class="sec-kick">What the crest means</p>
+  <h2>The <em>Symbols</em></h2>
+  <div class="divider"></div>
+  <div class="symbols-grid">
+    <div class="sym"><div class="ic"><svg width="40" height="40" viewBox="0 0 48 48"><path d="M24 46 C18 38 17 28 22 20 L24 16 L26 20 C31 28 30 38 24 46 Z" fill="#c75c8a"/><circle cx="24" cy="13" r="3.6" fill="#c75c8a"/><path d="M27 12.6 L31.4 13.8 L27 15.2 Z" fill="#c75c8a"/><path d="M21 26 C12 25 5 19 2 8 C8 10 15 15 20 21 Z" fill="#c75c8a"/><path d="M27 26 C36 25 43 19 46 8 C40 10 33 15 28 21 Z" fill="#c75c8a"/></svg></div><h3>The Dove</h3><p>Peace and grace, carried into every room a sister enters.</p></div>
+    <div class="sym"><div class="ic"><svg width="40" height="40" viewBox="0 0 48 48"><circle cx="8" cy="30" r="5" fill="none" stroke="#c75c8a" stroke-width="3"/><circle cx="24" cy="22" r="5" fill="none" stroke="#c75c8a" stroke-width="3"/><circle cx="40" cy="30" r="5" fill="none" stroke="#c75c8a" stroke-width="3"/></svg></div><h3>The Pearls</h3><p>Wisdom, earned one lesson at a time and strung together for life.</p></div>
+    <div class="sym"><div class="ic"><svg width="40" height="40" viewBox="0 0 48 48"><circle cx="24" cy="20" r="13" fill="#c75c8a"/><circle cx="24" cy="20" r="7" fill="#e5a8c3"/><circle cx="24" cy="20" r="2.6" fill="#c75c8a"/><path d="M24 33 L24 44 M24 38 Q16 36 14 30 M24 40 Q32 38 34 32" stroke="#12472e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></div><h3>The Roses</h3><p>The love between sisters, blooming in pink where it is planted.</p></div>
+    <div class="sym"><div class="ic"><svg width="40" height="40" viewBox="0 0 48 48"><path d="M24 2 Q30 10 27 15 Q32 12 31 7 Q36 14 30 20 Q24 24 18 20 Q12 14 17 7 Q16 12 21 15 Q18 10 24 2 Z" fill="#c75c8a"/><path d="M18 24 L30 24 L28 30 L20 30 Z M21 32 L27 32 L26 44 L22 44 Z" fill="#12472e"/></svg></div><h3>The Torch</h3><p>Knowledge that never stops burning, passed hand to hand.</p></div>
+    <div class="sym"><div class="ic"><svg width="40" height="40" viewBox="0 0 48 48"><path d="M24 6 Q34 10 34 20 Q34 30 24 34 Q14 30 14 20 Q14 10 24 6 Z" fill="#c75c8a"/><path d="M24 34 Q24 42 20 46 M24 12 L24 32" stroke="#12472e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div><h3>The Ivy</h3><p>Growing upward together, holding on and never letting go.</p></div>
+    <div class="sym"><div class="ic"><svg width="40" height="40" viewBox="0 0 48 48"><path d="M24 4 L40 10 L40 24 Q40 36 24 44 Q8 36 8 24 L8 10 Z" fill="none" stroke="#c75c8a" stroke-width="3.4"/></svg></div><h3>The Shield</h3><p>A sisterhood that stands strong and protects its own.</p></div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <h2>The torch still burns.<br><em>Will you carry it?</em></h2>
+  <a class="btn" href="interest.html">Interest Sheet</a>
+</section>
+
+<footer>ΔΣΡ &middot; Delta Sigma Rho Sorority, Incorporated &middot; Est. 1967 &middot; A D9Legacy Original &middot; With Jesus Christ</footer>
+</body>
+</html>
