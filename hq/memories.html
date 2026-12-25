@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/gate.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starting Memories | D9Legacy</title>
+<link rel="icon" type="image/jpeg" href="crest.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#06120c; --night2:#0a1d13;
+  --emerald:#0b6b4a; --emerald-bright:#1fae7c; --emerald-deep:#063a29;
+  --cream:#f6edd3; --cream-soft:#fbf6e7;
+  --gold:#dcc07a; --gold-deep:#b8963f;
+  --ivory:#f6f0e2; --muted:#b9c9bd;
+  --card:rgba(250,243,227,.045); --line:rgba(220,192,122,.28);
+  --pink:var(--emerald-bright); --green-bright:var(--emerald-bright);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--night);color:var(--ivory);font-family:'Jost',sans-serif;font-weight:300;letter-spacing:.02em}
+img{max-width:100%}
+a{color:var(--emerald-bright)}
+header.hero{position:relative;text-align:center;padding:9vh 6vw 8vh;background:radial-gradient(1100px 620px at 50% -8%,rgba(31,174,124,.22),transparent 60%),linear-gradient(180deg,var(--night2),var(--night))}
+.crest-ring{width:min(320px,64vw);margin:0 auto 30px;border-radius:50%;padding:10px;background:conic-gradient(from 20deg,var(--gold-deep),var(--gold),#f4e2ae,var(--gold),var(--gold-deep));box-shadow:0 0 70px rgba(220,192,122,.35),0 24px 70px rgba(0,0,0,.6)}
+.crest-ring img{display:block;width:100%;border-radius:50%;border:6px solid var(--night)}
+.eyebrow{font-size:.78rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:16px}
+h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.4rem,7.5vw,5rem);line-height:1.05;color:var(--cream)}
+h1 .legacy{display:block;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2rem,5.5vw,3.6rem);color:var(--gold);margin-top:6px}
+.office{display:inline-block;margin-top:22px;padding:9px 28px;border:1px solid var(--line);border-radius:999px;font-size:.74rem;letter-spacing:.4em;text-transform:uppercase;color:var(--ivory);background:rgba(0,0,0,.35)}
+.wjc{font-size:.82rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-top:18px}
+.est{margin-top:8px;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+nav#nav{position:sticky;top:0;z-index:900;background:rgba(6,18,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 5vw}
+nav#nav .nav-links{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;padding:15px 0}
+nav#nav a{color:var(--cream);text-decoration:none;font-size:.76rem;letter-spacing:.26em;text-transform:uppercase;font-weight:500}
+nav#nav a:hover{color:var(--emerald-bright)}
+section{padding:9vh 6vw}
+.sec-title{text-align:center;margin-bottom:48px}
+.sec-title .over{font-size:.74rem;letter-spacing:.44em;text-transform:uppercase;color:var(--emerald-bright);font-weight:500;margin-bottom:12px}
+.sec-title h2{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(1.9rem,4.6vw,3rem);color:var(--cream)}
+.sec-title .rule{width:64px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto 0}
+.lobby{background:linear-gradient(180deg,var(--night),var(--night2))}
+.lobby .lead{max-width:760px;margin:0 auto;text-align:center;color:var(--muted);line-height:1.9;font-size:1.06rem}
+.lobby .lead b{color:var(--cream);font-weight:500}
+.stats{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:44px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:22px 30px;background:var(--card);min-width:150px;text-align:center}
+.stat .n{font-family:'Playfair Display',serif;font-weight:900;font-size:2rem;color:var(--gold)}
+.stat .l{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.org-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;max-width:1150px;margin:0 auto}
+.org-card{position:relative;border:1px solid var(--line);border-radius:18px;padding:26px 24px;background:var(--card);text-decoration:none;color:var(--ivory);transition:transform .3s,border-color .3s}
+.org-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.org-card .gk{font-family:'Playfair Display',serif;font-weight:700;font-size:1.7rem;color:var(--gold);letter-spacing:.06em}
+.org-card .on{font-family:'Playfair Display',serif;font-size:1.02rem;color:var(--cream);margin-top:8px}
+.org-card .ch{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--emerald-bright);margin-top:8px}
+.org-card .ow{font-size:.86rem;color:var(--muted);margin-top:12px;line-height:1.6}
+.org-card .ow b{color:var(--ivory);font-weight:500}
+.org-card .go-arrow{display:inline-block;margin-top:14px;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.announce{max-width:820px;margin:0 auto;display:grid;gap:16px}
+.note{border-left:4px solid var(--emerald-bright);border-radius:0 14px 14px 0;background:var(--card);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 24px}
+.note .d{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.note p{color:var(--ivory);line-height:1.75;margin-top:8px;font-size:.98rem}
+.steps{max-width:900px;margin:0 auto;display:grid;gap:18px}
+.step{display:flex;gap:20px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:22px 26px;background:var(--card)}
+.step .num{font-family:'Playfair Display',serif;font-weight:900;font-size:1.6rem;color:var(--emerald-bright);min-width:44px}
+.step h3{font-family:'Playfair Display',serif;color:var(--cream);font-size:1.1rem;margin-bottom:6px}
+.step p{color:var(--muted);line-height:1.7;font-size:.95rem}
+.contact-card{max-width:720px;margin:0 auto;text-align:center;border:1px solid var(--line);border-radius:20px;padding:44px 34px;background:var(--card)}
+.contact-card h3{font-family:'Playfair Display',serif;color:var(--cream);font-size:1.5rem;margin-bottom:14px}
+.contact-card p{color:var(--muted);line-height:1.8}
+.contact-card .line{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--gold);margin:16px 0 6px;letter-spacing:.06em}
+.ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.btn{text-decoration:none;font-weight:500;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;padding:15px 32px;border-radius:999px;transition:transform .3s}
+.btn-primary{color:var(--night);background:linear-gradient(100deg,var(--emerald-bright) 0%,var(--gold) 100%);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.btn-primary:hover{transform:translateY(-3px)}
+.btn-ghost{color:var(--ivory);border:1px solid var(--line);background:rgba(0,0,0,.3)}
+.btn-ghost:hover{background:rgba(0,0,0,.5);transform:translateY(-3px)}
+.mem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:1150px;margin:0 auto}
+.mem{border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:18px;padding:24px;background:var(--card)}
+.mem .d{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--emerald-bright)}
+.mem h3{font-family:'Playfair Display',serif;color:var(--cream);font-size:1.25rem;margin-top:10px}
+.mem p{color:var(--muted);line-height:1.75;margin-top:10px;font-size:.96rem}
+.mem a{display:inline-block;margin-top:14px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);text-decoration:none}
+footer{border-top:1px solid var(--line);padding:56px 6vw 44px;text-align:center;background:#040d08}
+footer img{width:64px;border-radius:50%;opacity:.95;margin-bottom:16px;border:2px solid var(--gold-deep)}
+footer .f-title{font-family:'Playfair Display',serif;letter-spacing:.16em;font-size:.95rem;color:var(--cream)}
+footer .f-line{color:var(--muted);font-size:.82rem;margin-top:10px;letter-spacing:.08em;line-height:1.9}
+footer .f-wjc{color:var(--gold);font-size:.76rem;letter-spacing:.3em;text-transform:uppercase;margin-top:14px}
+footer a{color:var(--emerald-bright);text-decoration:none}
+footer a:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="nav-links"><a href="/hq/">&larr; Back to HQ</a><a href="chapters.html">Pick a Chapter</a></div></nav>
+<section id="memories">
+  <div class="sec-title"><p class="over">Starting Memories</p><h2>How Our People Joined</h2><div class="rule"></div></div>
+  <p style="max-width:760px;margin:-18px auto 36px;text-align:center;color:var(--cream);line-height:1.8">Look at all the starting memories of how our people joined.</p>
+  <div class="mem-grid">
+    <article class="mem"><div class="d">Where it began</div><h3>Josh</h3><p>Josh started D9Legacy in 2026. His own journey had a few turns: Omega Psi Phi, then Alpha Phi Alpha for a while, then back to Omega. He also became the first owner of Phi Beta Sigma.</p><a href="/omega/">Visit Omega &rarr;</a></article>
+    <article class="mem"><div class="d">The first letters</div><h3>Ahriyah &ldquo;Pink Ivy&rdquo; Moore &amp; Ava Owens</h3><p>In the very first days, AKA acceptance letters started going out. Ahriyah was the first accepted member and got the nickname Pink Ivy. Ava Owens joined the ivy too.</p><a href="/aka/">Visit AKA &rarr;</a></article>
+    <article class="mem"><div class="d">One of the first owners</div><h3>Kinte King Murry</h3><p>Kinte was there from the beginning, stepping up for Delta Sigma Theta on November 15, 2026.</p><a href="/dst/">Visit Delta &rarr;</a></article>
+    <article class="mem"><div class="d">The leadership change</div><h3>Jaylee D. Strong</h3><p>Josh first handed AKA to Ivory. Then things took a different turn, and he passed the owner spot to Jaylee D. Strong to lead AKA and help it grow.</p><a href="/aka/">Visit AKA &rarr;</a></article>
+    <article class="mem"><div class="d">A new door opens</div><h3>Ivory Cooper</h3><p>Josh did not want Ivory to feel left out, so he offered her an organization of her own to build and lead: Sigma Gamma Rho.</p><a href="/sigma/">Visit Sigma Gamma Rho &rarr;</a></article>
+    <article class="mem"><div class="d">From Kappa Rho Sigma</div><h3>Christopher &ldquo;CJ&rdquo; Smith</h3><p>CJ created his own group, Kappa Rho Sigma. Josh saw a leader in him and offered him a bigger chapter: owner of Kappa Alpha Psi.</p><a href="/kappa/">Visit Kappa &rarr;</a></article>
+    <article class="mem"><div class="d">December 7</div><h3>Jase Mckenzie</h3><p>Somebody finally took the owner spot for Iota Phi Theta, and it was Jase. Later he joined Omega Psi Phi as a member too.</p><a href="/iota/">Visit Iota &rarr;</a></article>
+    <article class="mem"><div class="d">December 15</div><h3>Daylah Winfrey</h3><p>Daylah got her D9Legacy Delta acceptance letter and became one of the newest members of Gamma Phi.</p><a href="/dst/">Visit Delta &rarr;</a></article>
+    <article class="mem"><div class="d">A new home</div><h3>Kacen Ellis</h3><p>Kacen had a run with Omega Psi Phi, then moved over to Delta Sigma Theta as co-owner.</p><a href="/dst/">Visit Delta &rarr;</a></article>
+    <article class="mem"><div class="d">Still being written</div><h3>Zion, Layla, Taylor &amp; Ava House</h3><p>They are part of the Gamma Phi family too. Their starting stories are the next pages in the book.</p><a href="/dst/">Visit Delta &rarr;</a></article>
+  </div>
+  <p style="max-width:760px;margin:30px auto 0;text-align:center;color:var(--muted);font-size:.84rem;line-height:1.7">These are D9Legacy&rsquo;s own fan-made stories, not the history of the real organizations.</p>
+</section>
+
+<div class="ctas" style="padding:0 6vw 8vh;margin-top:0"><a class="btn btn-primary" href="/hq/">Back to HQ</a></div>
+<footer>
+  <img src="crest.jpg" alt="Divine Nine Legacy crest">
+  <div class="f-title">DIVINE NINE LEGACY HEADQUARTERS</div>
+  <div class="f-line">Fan-made, kid-friendly. Not an official website of any organization.<br>Questions or ideas? Text the D9Legacy line: <b>(678) 734-0325</b> &middot; Follow <b>@d9legacy7</b> on TikTok.<br>Started in 1906. Est. by Josh in 2026.</div>
+  <div class="f-wjc">With Jesus Christ</div>
+</footer>
+</body>
+</html>
