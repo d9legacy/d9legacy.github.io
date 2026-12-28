@@ -1,0 +1,26 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--night);color:#f8f4ec;font-family:'Jost',sans-serif;font-weight:300;text-align:center;letter-spacing:.02em}
+.bar{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;padding:15px 4vw;border-bottom:1px solid var(--trim)}
+.bar a{color:#f8f4ec;text-decoration:none;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase}
+header{padding:48px 6vw 52px;background:radial-gradient(900px 500px at 50% -10%,color-mix(in srgb,var(--accent) 55%,transparent),transparent 70%),var(--night2)}
+.crest{width:170px;height:170px;margin:0 auto 24px;border-radius:50%;background:var(--plate);border:5px solid var(--trim);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.crest img{width:122px;height:122px;object-fit:contain}
+.org{font-size:.74rem;letter-spacing:.4em;text-transform:uppercase;color:var(--trim);font-weight:500}
+h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.4rem,10vw,4.6rem);line-height:1.08;margin:14px 0 8px}
+.college{font-family:'Great Vibes',cursive;font-size:clamp(1.9rem,7vw,3rem);color:var(--trim)}
+.num{display:inline-block;margin-top:18px;padding:8px 22px;border-radius:999px;background:var(--accent);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:500}
+.motto{font-family:'Playfair Display',serif;font-style:italic;margin-top:22px;font-size:1.08rem;line-height:1.6}
+.wjc{margin-top:16px;font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;color:var(--trim)}
+.fan{max-width:680px;margin:30px auto 0;padding:13px 18px;border:1px dashed var(--trim);border-radius:12px;font-size:.88rem;line-height:1.6}
+main{max-width:680px;margin:0 auto;padding:36px 20px 44px}
+.card{border:1px solid color-mix(in srgb,var(--trim) 40%,transparent);border-top:5px solid var(--accent);border-radius:16px;padding:26px 22px;background:rgba(255,255,255,.045)}
+h2{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:12px}
+.card p{line-height:1.8}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;text-align:left;margin-top:20px;border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
+dt{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--trim);align-self:center}
+.btns{display:flex;flex-direction:column;gap:12px;max-width:340px;margin:28px auto 0}
+.btn{display:block;padding:14px 20px;border-radius:999px;border:1px solid var(--trim);color:#f8f4ec;text-decoration:none;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.btn.main{background:var(--trim);color:var(--night)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px;font-size:.86rem}
+.pager a{color:var(--trim);text-decoration:none}
+footer{border-top:1px solid var(--trim);padding:30px 6vw 36px;font-size:.8rem;line-height:1.9;opacity:.9}
