@@ -24,3 +24,12 @@ dt{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--tr
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px;font-size:.86rem}
 .pager a{color:var(--trim);text-decoration:none}
 footer{border-top:1px solid var(--trim);padding:30px 6vw 36px;font-size:.8rem;line-height:1.9;opacity:.9}
+main{max-width:1100px}
+.tabs{display:flex;justify-content:center;gap:12px;margin-bottom:28px;flex-wrap:wrap}.tabs a{max-width:none;min-width:150px}
+.tabs a[aria-current]{background:var(--trim);color:var(--night)}
+.grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.grid a{display:flex;gap:14px;align-items:flex-start;height:100%;text-align:left;text-decoration:none;color:#f8f4ec;padding:16px;border:1px solid color-mix(in srgb,var(--trim) 35%,transparent);border-left:5px solid var(--accent);border-radius:14px;background:rgba(255,255,255,.045)}
+.grid b{font-family:'Playfair Display',serif;color:var(--trim);font-size:1.15rem;min-width:30px}
+.grid strong{display:block;font-family:'Playfair Display',serif;font-size:1.08rem}.grid span span{display:block;font-size:.9rem;margin-top:4px}.grid small{display:block;font-size:.74rem;opacity:.7;margin-top:4px}
+.grid li.home a{border:2px solid var(--trim)}
+main>.btns{margin-top:30px}

@@ -262,6 +262,8 @@ footer a:hover{color:var(--gold)}
   document.getElementById('dlist').addEventListener('click',function(e){var r=e.target.closest('.drow');if(r)show(r.dataset.n)});
   var want=new URLSearchParams(location.search).get('org');
   if(want&&O[want]){org(want);window.addEventListener('load',function(){sec.scrollIntoView()})}
+  var ch=new URLSearchParams(location.search).get('ch'),row=/^\d+$/.test(ch||'')&&document.querySelector('.drow[data-n="'+ch+'"]');
+  if(row)row.click();
 })();
 </script>
 </body>
