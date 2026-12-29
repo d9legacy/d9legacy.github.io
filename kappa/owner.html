@@ -86,7 +86,7 @@ function read(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch(e){re
 var sess=null;try{sess=JSON.parse(sessionStorage.getItem(SESSION))}catch(e){}
 if(!sess||sess.org!=='\u039a\u0391\u03a8'){location.replace('login.html#owner');return}
 var page=document.getElementById('page');page.hidden=false;
-if(sess.name)document.getElementById('who').textContent='Welcome, '+String(sess.name).slice(0,70)+'. Mu Omega Chapter';
+document.getElementById('who').textContent='Welcome, Christopher. Mu Omega Chapter';
 var state=read(KEY,{checks:{},events:{},note:''});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}tally()}
 function tally(){document.getElementById('sDone').textContent=page.querySelectorAll('input[type=checkbox]:checked').length}
