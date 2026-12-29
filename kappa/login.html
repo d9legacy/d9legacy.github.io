@@ -99,6 +99,7 @@ function setRole(r){
   document.getElementById('ls').textContent = '';
 }
 tabs.forEach(function(b){ b.onclick = function(){ setRole(b.dataset.r); }; });
+if(location.hash === '#owner') setRole('owner');
 document.getElementById('lf').onsubmit = function(e){
   e.preventDefault();
   var n = document.getElementById('ln').value.trim();
@@ -119,7 +120,7 @@ document.getElementById('lf').onsubmit = function(e){
       localStorage.setItem('d9legacy:d9kids-unlocked.v1', JSON.stringify(u));
     }
   }catch(_){ st.textContent = 'This browser could not save your login. Allow site storage and try again.'; return; }
-  location.href = 'welcome.html';
+  location.href = role === 'owner' ? 'owner.html' : 'welcome.html';
 };
 </script>
 </body>

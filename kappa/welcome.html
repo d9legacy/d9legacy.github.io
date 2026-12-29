@@ -54,6 +54,7 @@ footer a{color:var(--muted)}
   <div class="role" id="role" style="display:none"></div>
   <div class="ctas">
     <a class="btn btn-primary" href="/inbox.html">Open your inbox</a>
+    <a class="btn btn-primary" id="dash" href="owner.html" style="display:none">Owner dashboard</a>
     <a class="btn btn-ghost" href="index.html">Back to chapter page</a>
   </div>
 </main>
@@ -71,6 +72,7 @@ try{
   var clean=function(s){return String(s||'').replace(/[<>&]/g,'').slice(0,70);};
   if(n){document.getElementById('hi').textContent='Welcome, '+clean(n)+'!';
     var r=document.getElementById('role');r.textContent='Signed in as '+role;r.style.display='inline-block';}
+  if(o){document.getElementById('dash').style.display='inline-block';}
 }catch(e){}
 </script>
 </body>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner Dashboard | Kappa Alpha Psi | D9Legacy</title>
+<link rel="icon" type="image/png" href="crest.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(900px 500px at 80% -5%,rgba(193,18,47,.22),transparent),#12060a;color:#f6f0e2;font-family:'Jost',sans-serif;font-weight:300;padding:18px 14px 60px}
+.wrap{max-width:900px;margin:0 auto}
+a{color:#e6cf9a}
+.top{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.top a{text-decoration:none}
+.head{text-align:center;padding:24px 0 8px}
+.head img{width:86px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,7vw,3rem);margin-top:8px}
+.head p{color:#c9aab0;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{border:1px solid rgba(230,207,154,.28);border-radius:14px;padding:14px 6px;text-align:center}
+.stat b{display:block;font-family:'Playfair Display',serif;font-size:1.8rem;color:#e6cf9a}
+.stat span{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#c9aab0}
+.jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:6px}
+.jump a{border:1px solid rgba(230,207,154,.4);border-radius:30px;padding:7px 14px;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+section{background:rgba(246,240,226,.05);border:1px solid rgba(230,207,154,.25);border-radius:18px;padding:20px 16px;margin-top:16px}
+h2{font-family:'Playfair Display',serif;font-size:1.35rem;color:#e6cf9a;margin-bottom:4px}
+.sub{color:#c9aab0;font-size:.85rem;margin-bottom:8px}
+label.ck{display:flex;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid rgba(246,240,226,.08);cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:#c1122f}
+input:checked+span{opacity:.55;text-decoration:line-through}
+.member{padding:12px 0;border-bottom:1px solid rgba(246,240,226,.1)}
+.member b{font-weight:600}
+.member small{color:#c9aab0;margin-left:8px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.chips label{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.72rem;text-align:center;border:1px solid rgba(246,240,226,.14);border-radius:10px;padding:8px 2px;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(246,240,226,.08)}
+select{background:#2a0a12;color:#f6f0e2;border:1px solid rgba(230,207,154,.4);border-radius:8px;padding:7px;font:inherit;font-size:.85rem}
+textarea{width:100%;min-height:110px;background:rgba(0,0,0,.45);color:#f6f0e2;border:1px solid rgba(230,207,154,.3);border-radius:10px;padding:12px;font:16px 'Jost',sans-serif}
+.btn{display:inline-block;margin-top:12px;background:linear-gradient(100deg,#f2dfb4,#e6cf9a);color:#12060a;border:0;border-radius:30px;padding:12px 22px;font:600 .78rem 'Jost';letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.links a{display:block;padding:11px 2px;border-bottom:1px solid rgba(246,240,226,.08);text-decoration:none}
+.foot{text-align:center;color:#c9aab0;font-size:.75rem;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap" id="page" hidden>
+<div class="top"><a href="index.html">&larr; Chapter page</a><a href="#" id="out">Log out</a></div>
+<div class="head"><img src="crest.png" alt="Kappa Alpha Psi crest"><h1>Owner Dashboard</h1><p id="who">Mu Omega Chapter</p></div>
+<div class="stats">
+  <div class="stat"><b id="sMembers">...</b><span>Members</span></div>
+  <div class="stat"><b id="sWaiting">0</b><span>Sheets waiting</span></div>
+  <div class="stat"><b id="sDone">0</b><span>Checked off</span></div>
+</div>
+<nav class="jump"><a href="#today">Today</a><a href="#week">This week</a><a href="#members">Members</a><a href="#requests">Requests</a><a href="#founders">Founders' Day</a><a href="#events">Events</a><a href="#rules">Rules</a><a href="#pages">Pages</a><a href="#notes">Notes</a></nav>
+
+<section id="today"><h2>Check today</h2><div data-list="today" data-items="Open the request inbox|Answer any interest sheet that is waiting|Look over the member list for new names|Make sure every member has been greeted|Check that nobody is being left out|Post an announcement if there is news"></div></section>
+
+<section id="week"><h2>Check this week</h2><div data-list="week" data-items="Hold a chapter meeting|Write down who came|Ask everyone how school is going|Pick one service project|Plan one brotherhood activity|Go over the chapter rules together|Check the chapter page for mistakes|Send Josh a short chapter report"></div></section>
+
+<section id="members"><h2>Member check-ins</h2><p class="sub">Tap a box when it is true for that brother.</p><div id="roster">Loading members...</div></section>
+
+<section id="requests"><h2>Requests</h2><p class="sub" id="reqText"></p><a class="btn" href="/inbox.html">Open the inbox</a></section>
+
+<section id="founders"><h2>Founders' Day: Tuesday, January 5</h2><p class="sub" id="count"></p><div data-list="founders" data-items="Read the names of the ten founders|Tell the members what Founders' Day is|Ask everyone to wear crimson and cream|Plan one thing to do together|Write a Founders' Day message"></div></section>
+
+<section id="events"><h2>Events and service</h2><p class="sub">Ideas to pick from. Set where each one stands.</p><div id="ev"></div></section>
+
+<section id="rules"><h2>Rules to watch</h2><p class="sub">Check each one is being followed.</p><div data-list="rules" data-items="No hazing and no pledging|No chores or gifts to get picked|Nobody is bullied or embarrassed|Private chapter talk stays private|Nobody acts like a member before their letter|School comes first"></div></section>
+
+<section id="pages" class="links"><h2>Pages to look over</h2>
+<a href="index.html">Chapter page</a>
+<a href="index.html#chapter">Member list</a>
+<a href="interest.html">Interest sheet</a>
+<a href="interest.html#denied">DENIED list</a>
+<a href="chapters/1.html">Mu Omega chapter page</a>
+<a href="/hq/locator.html?org=kappa#delta">100 chapters map</a>
+<a href="/hq/">D9Legacy HQ</a></section>
+
+<section id="notes"><h2>Owner notes</h2><p class="sub">Saved on this device as you type.</p><textarea id="note" placeholder="Meeting notes, things to fix, who to check on..."></textarea><button class="btn" id="reset" type="button">Clear all checks</button></section>
+<p class="foot">Checks and notes save only on this device. D9Legacy fan chapter, not an official organization website. With Jesus Christ.</p>
+</div>
+<script>
+(function(){
+var SESSION='d9legacy:group-owner-session', KEY='d9legacy:kappa-owner-checks.v1';
+function read(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}}
+var sess=null;try{sess=JSON.parse(sessionStorage.getItem(SESSION))}catch(e){}
+if(!sess||sess.org!=='\u039a\u0391\u03a8'){location.replace('login.html#owner');return}
+var page=document.getElementById('page');page.hidden=false;
+if(sess.name)document.getElementById('who').textContent='Welcome, '+String(sess.name).slice(0,70)+'. Mu Omega Chapter';
+var state=read(KEY,{checks:{},events:{},note:''});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}tally()}
+function tally(){document.getElementById('sDone').textContent=page.querySelectorAll('input[type=checkbox]:checked').length}
+function box(id){var i=document.createElement('input');i.type='checkbox';i.checked=!!state.checks[id];i.onchange=function(){if(i.checked)state.checks[id]=1;else delete state.checks[id];save()};return i}
+function el(tag,text,cls){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+document.querySelectorAll('[data-list]').forEach(function(d){
+  d.getAttribute('data-items').split('|').forEach(function(t){
+    var l=el('label','','ck');l.appendChild(box(d.dataset.list+':'+t));l.appendChild(el('span',t));d.appendChild(l);
+  });
+});
+var ev=document.getElementById('ev');
+['Book drive','Canned food drive','Study night','Community cleanup','Cards for seniors','Brotherhood game night'].forEach(function(t){
+  var r=el('div','','row'),s=el('select');
+  ['Not started','Planning','Done'].forEach(function(o){s.appendChild(el('option',o))});
+  s.value=state.events[t]||'Not started';s.setAttribute('aria-label',t);
+  s.onchange=function(){state.events[t]=s.value;save()};
+  r.appendChild(el('span',t));r.appendChild(s);ev.appendChild(r);
+});
+var note=document.getElementById('note');note.value=state.note||'';note.oninput=function(){state.note=note.value;save()};
+document.getElementById('reset').onclick=function(){
+  if(!confirm('Clear every check and set events back to Not started? Notes stay.'))return;
+  state.checks={};state.events={};
+  page.querySelectorAll('input[type=checkbox]').forEach(function(i){i.checked=false});
+  ev.querySelectorAll('select').forEach(function(s){s.value='Not started'});save();
+};
+var days=Math.round((new Date(2027,0,5)-new Date(new Date().setHours(0,0,0,0)))/864e5);
+document.getElementById('count').textContent=days>1?days+' days to go. The fraternity was founded on January 5, 1911.':days===1?'Tomorrow. The fraternity was founded on January 5, 1911.':days===0?'Today! The fraternity was founded on January 5, 1911.':'The fraternity was founded on January 5, 1911.';
+var sent=null;try{sent=localStorage.getItem('kappa_interest_v1_sent')}catch(e){}
+var decided=read('d9legacy:inbox-decisions.v1',{})['interest:kappa'];
+var letters=read('d9legacy:d9kids-letters.v1',[]),dec2=read('d9legacy:d9kids-decisions.v1',{}),dec1=read('d9legacy:inbox-decisions.v1',{});
+var waiting=(sent&&(!decided||decided==='waiting'))?1:0;
+if(Array.isArray(letters))letters.forEach(function(l){if(typeof l.group==='string'&&l.group.slice(-5)==='(\u039a\u0391\u03a8)'&&!dec1['letter:'+l.id]&&!dec2[l.id])waiting++});
+document.getElementById('sWaiting').textContent=waiting;
+document.getElementById('reqText').textContent=waiting?waiting+' waiting for your answer on this device.':'Nothing is waiting on this device right now.';
+document.getElementById('out').onclick=function(e){e.preventDefault();sessionStorage.removeItem(SESSION);location.href='login.html'};
+var roster=document.getElementById('roster');
+fetch('index.html',{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){
+  var people=new DOMParser().parseFromString(h,'text/html').querySelectorAll('.chapter-people .person');
+  if(!people.length)throw 0;
+  roster.textContent='';document.getElementById('sMembers').textContent=people.length;
+  people.forEach(function(p){
+    var name=p.querySelector('.pname').textContent.trim(),m=el('div','','member'),c=el('div','','chips');
+    m.appendChild(el('b',name));m.appendChild(el('small',p.querySelector('.prole').textContent.trim()));
+    ['Showed up','School good','Follows rules','Helped out'].forEach(function(t){
+      var l=el('label');l.appendChild(box('member:'+name+':'+t));l.appendChild(el('span',t));c.appendChild(l);
+    });
+    m.appendChild(c);roster.appendChild(m);
+  });
+  tally();
+}).catch(function(){roster.textContent='Member list did not load. Open the chapter page to see it.'});
+tally();
+})();
+</script>
+</body>
+</html>
