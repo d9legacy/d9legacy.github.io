@@ -221,6 +221,8 @@ function requestCard(opts) {
 }
 
 /* ---- data assembly ---- */
+const LIFE_BROTHERS = {l6: "What will you keep doing for your brothers?", l8: "I will treat every brother with respect."};
+const FRATS = ["alpha", "kappa", "omega", "pbs", "iota"];
 function chapterRequests(org) {
   const reqs = [];
   const life = loadSheet(org.slug, "life");
@@ -234,7 +236,7 @@ function chapterRequests(org) {
       sub: org.name + " · " + org.chapter + " Chapter",
       crest: "/" + org.slug + "/crest.png",
       sentLabel: "Sent " + fmtDate(life.sent),
-      answersEl: '<div class="qa">' + LIFE_LABELS.map(([k, lab]) => life.answers[k] === true ? '<div class="q check">&#10003; ' + esc(lab) + "</div>" : life.answers[k] ? '<div class="q"><b>' + esc(lab) + "</b>" + esc(life.answers[k]) + "</div>" : "").join("") + "</div>",
+      answersEl: '<div class="qa">' + LIFE_LABELS.map(([k, l]) => [k, (FRATS.includes(org.slug) && LIFE_BROTHERS[k]) || l]).map(([k, lab]) => life.answers[k] === true ? '<div class="q check">&#10003; ' + esc(lab) + "</div>" : life.answers[k] ? '<div class="q"><b>' + esc(lab) + "</b>" + esc(life.answers[k]) + "</div>" : "").join("") + "</div>",
       name: who
     });
   }
