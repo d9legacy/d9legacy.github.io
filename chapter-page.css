@@ -1,4 +1,5 @@
-*{margin:0;padding:0;box-sizing:border-box}
+/* Add a light tile only to PBS chapter-page crests; keep crest.png unchanged. */
+img[src$="/pbs/crest.png"]{background:#f4f0e2!important;padding:8px!important;border-radius:16px!important;box-sizing:border-box!important;box-shadow:0 0 0 1px rgba(255,255,255,.85),0 6px 18px rgba(0,0,0,.28)!important}*{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--night);color:#f8f4ec;font-family:'Jost',sans-serif;font-weight:300;text-align:center;letter-spacing:.02em}
 .bar{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;padding:15px 4vw;border-bottom:1px solid var(--trim)}
 .bar a{color:#f8f4ec;text-decoration:none;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase}
