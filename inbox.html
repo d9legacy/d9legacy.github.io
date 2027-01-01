@@ -112,6 +112,7 @@ const LEGACY_DECISIONS_KEY = "d9legacy:d9kids-decisions.v1";
 const FOUNDER_CODE = "D9Founder1906";
 const STAFF_CODE = "LegacyCrown2026";
 
+const LIFE_LABELS = [["l1", "Full name"], ["l2", "Grade"], ["l3", "Date you joined the chapter"], ["l4", "Why do you want to be a Life Member?"], ["l5", "How have you served your chapter or community?"], ["l6", "What will you keep doing for your sisters?"], ["l7", "I am already a member of this chapter."], ["l8", "I will treat every sister with respect."], ["l9", "I will keep serving my community."], ["l10", "I answered honestly."], ["l11", "I understand sending this does not guarantee Life Member."], ["l12", "Applicant signature"], ["l13", "Date submitted"]];
 const root = document.getElementById("root");
 const byGreek = {};
 D9_INBOX_DATA.orgs.forEach(o => { byGreek[o.greek] = o; });
@@ -222,6 +223,21 @@ function requestCard(opts) {
 /* ---- data assembly ---- */
 function chapterRequests(org) {
   const reqs = [];
+  const life = loadSheet(org.slug, "life");
+  if (life) {
+    const key = "life:" + org.slug + ":" + life.sent;
+    const who = String(life.answers.l1 || "A kid").trim();
+    reqs.push({
+      key: key,
+      status: decisionFor(key),
+      title: who + " (Life Member application)",
+      sub: org.name + " · " + org.chapter + " Chapter",
+      crest: "/" + org.slug + "/crest.png",
+      sentLabel: "Sent " + fmtDate(life.sent),
+      answersEl: '<div class="qa">' + LIFE_LABELS.map(([k, lab]) => life.answers[k] === true ? '<div class="q check">&#10003; ' + esc(lab) + "</div>" : life.answers[k] ? '<div class="q"><b>' + esc(lab) + "</b>" + esc(life.answers[k]) + "</div>" : "").join("") + "</div>",
+      name: who
+    });
+  }
   const sheet = loadSheet(org.slug, "interest");
   if (sheet) {
     const key = "interest:" + org.slug;
