@@ -113,6 +113,8 @@ const FOUNDER_CODE = "D9Founder1906";
 const STAFF_CODE = "LegacyCrown2026";
 
 const LIFE_LABELS = [["l1", "Full name"], ["l2", "Grade"], ["l3", "Date you joined the chapter"], ["l14", "How did you come to join this chapter?"], ["l15", "What is your favorite memory with the chapter so far?"], ["l4", "Why do you want to be a Life Member?"], ["l5", "How have you served your chapter or community?"], ["l6", "What will you keep doing for your sisters?"], ["l16", "Name one service project you would like to lead or help with."], ["l17", "How would you help a new member feel welcome?"], ["l18", "How would you handle a disagreement in the chapter?"], ["l19", "What does the Divine Nine mean to you?"], ["l20", "What do you want the chapter to be known for years from now?"], ["l21", "How often can you help?"], ["l22", "Someone in the chapter who can speak for you"], ["l7", "I am already a member of this chapter."], ["l8", "I will treat every sister with respect."], ["l9", "I will keep serving my community."], ["l23", "I will come to meetings and events when I can."], ["l24", "I will keep my grades up."], ["l25", "I will help teach new members."], ["l10", "I answered honestly."], ["l11", "I understand sending this does not guarantee Life Member."], ["l12", "Applicant signature"], ["l13", "Date submitted"]];
+const APPLY_LABELS = [["a1", "Full name"], ["a2", "Grade"], ["a3", "Why do you want to join this chapter?"], ["a4", "How did you hear about us?"], ["a5", "About 5th grade"], ["a6", "What can you bring to the chapter?"], ["a7", "What does sisterhood or brotherhood mean to you?"], ["a8", "How have you helped your school or community?"], ["a9", "What does the Divine Nine mean to you?"], ["a10", "I will treat every member with respect."], ["a11", "I will keep my grades up."], ["a12", "I will come to meetings and events when I can."], ["a13", "I will help serve my community."], ["a14", "I answered honestly."], ["a15", "I understand sending this does not guarantee I get in."], ["a16", "Applicant signature"], ["a17", "Date submitted"]];
+const APPLY_KINDS = [["under", "Undergraduate Chapter"], ["grad", "Graduate Chapter"], ["ingrad", "Ingraduate Chapter"]];
 const root = document.getElementById("root");
 const byGreek = {};
 D9_INBOX_DATA.orgs.forEach(o => { byGreek[o.greek] = o; });
@@ -240,6 +242,22 @@ function chapterRequests(org) {
       name: who
     });
   }
+  APPLY_KINDS.forEach(([kind, kindName]) => {
+    const app = loadSheet(org.slug, kind);
+    if (!app) return;
+    const key = kind + ":" + org.slug + ":" + app.sent;
+    const who = String(app.answers.a1 || "A kid").trim();
+    reqs.push({
+      key: key,
+      status: decisionFor(key),
+      title: who + " (" + kindName + " application)",
+      sub: org.name + " \u00b7 " + org.chapter + " Chapter",
+      crest: "/" + org.slug + "/crest.png",
+      sentLabel: "Sent " + fmtDate(app.sent),
+      answersEl: '<div class="qa">' + APPLY_LABELS.map(([k, lab]) => app.answers[k] === true ? '<div class="q check">&#10003; ' + esc(lab) + "</div>" : app.answers[k] ? '<div class="q"><b>' + esc(lab) + "</b>" + esc(app.answers[k]) + "</div>" : "").join("") + "</div>",
+      name: who
+    });
+  });
   const sheet = loadSheet(org.slug, "interest");
   if (sheet) {
     const key = "interest:" + org.slug;
