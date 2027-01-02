@@ -55,5 +55,5 @@ var d={};try{d=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 f.forEach(function(e){if(!e.name)return;if(e.type==='checkbox'){e.checked=!!d[e.name]}else if(d[e.name]!=null){e.value=d[e.name]}
 e.addEventListener('input',save);e.addEventListener('change',save)});
 function save(){var o={};f.forEach(function(e){if(e.name)o[e.name]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem(K,JSON.stringify(o))}
-document.getElementById('send').onclick=function(){var n=document.querySelector('[name=l1]');if(!n.value.trim()){n.focus();n.placeholder='Type your name first';return}save();localStorage.setItem(K+'_sent',new Date().toISOString());document.getElementById('done').style.display='block';this.style.display='none'};
+document.getElementById('send').onclick=function(){var n=document.querySelector('[name=a1]');if(!n.value.trim()){n.focus();n.placeholder='Type your name first';return}save();localStorage.setItem(K+'_sent',new Date().toISOString());document.getElementById('done').style.display='block';this.style.display='none'};
 })();</script></body></html>
